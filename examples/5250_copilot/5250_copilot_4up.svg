@@ -1,151 +1,185 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1374" height="1030" viewBox="0 0 1374 1030">
+<svg xmlns="http://www.w3.org/2000/svg" width="1374" height="1114" viewBox="0 0 1374 1114">
 <defs>
   <filter id="shadow" x="-3%" y="-3%" width="106%" height="108%">
     <feDropShadow dx="0" dy="3" stdDeviation="6" flood-color="#0f172a" flood-opacity="0.10"/>
   </filter>
 </defs>
-<rect width="1374" height="1030" fill="#f5f6f8"/>
+<rect width="1374" height="1114" fill="#f5f6f8"/>
 <rect x="0" y="0" width="1374" height="4" fill="#1d4fb8"/>
 <text x="28" y="35" font-family="IBM Plex Sans, Helvetica Neue, Arial, sans-serif" font-size="22" font-weight="700" fill="#161a21">ibm-i-baml · Live 5250 AP Document Copilot on IBM i 7.5 (TIMI)</text>
-<text x="28" y="57" font-family="IBM Plex Sans, Helvetica Neue, Arial, sans-serif" font-size="13" fill="#5d6676">Real 24×80 tn5250 session: ILE RPG (APCOPILOT) → BAMLRT (*SRVPGM) → Keyed *DTAQ → Live LLM → RPG DATA-INTO → Db2 for i (AP_DOCS)</text>
-<rect x="28" y="74" width="648" height="439" rx="10" fill="#ffffff" stroke="#d8dce3" stroke-width="1" filter="url(#shadow)"/>
-<circle cx="56" cy="100" r="13" fill="#1d4fb8"/>
-<text x="56" y="105" text-anchor="middle" font-family="IBM Plex Mono, Menlo, monospace" font-size="13" font-weight="700" fill="#ffffff">1</text>
-<text x="78" y="99" font-family="IBM Plex Sans, Helvetica Neue, Arial, sans-serif" font-size="15" font-weight="700" fill="#161a21">Free-Text Intake on 5250</text>
-<text x="78" y="117" font-family="IBM Plex Sans, Helvetica Neue, Arial, sans-serif" font-size="11.5" fill="#5d6676">Clerk loads/pastes an unstructured AP email into 4 plain 5250 input lines and presses Enter.</text>
-<rect x="44" y="132" width="616" height="355" rx="7" fill="#0a0e0c" stroke="#1e2923" stroke-width="2"/>
-<text x="63.4" y="150.0" xml:space="preserve" font-family="IBM Plex Mono, Menlo, Consolas, monospace" font-size="11.8" font-weight="700" fill="#43c9cf">APCOPILOT</text>
-<text x="204.0" y="150.0" xml:space="preserve" font-family="IBM Plex Mono, Menlo, Consolas, monospace" font-size="11.8" font-weight="700" fill="#eef6f0">IBM i BAML - 5250 AP Document Copilot</text>
-<text x="574.0" y="150.0" xml:space="preserve" font-family="IBM Plex Mono, Menlo, Consolas, monospace" font-size="11.8" font-weight="700" fill="#43c9cf">26-12-05</text>
-<text x="63.4" y="164.5" xml:space="preserve" font-family="IBM Plex Mono, Menlo, Consolas, monospace" font-size="11.8" font-weight="400" fill="#43c9cf">Runtime: BAMLRT (*SRVPGM/TIMI) -&gt; Keyed *DTAQ -&gt; Live LLM</text>
-<text x="574.0" y="164.5" xml:space="preserve" font-family="IBM Plex Mono, Menlo, Consolas, monospace" font-size="11.8" font-weight="700" fill="#43c9cf">PUB400  </text>
-<text x="63.4" y="193.5" xml:space="preserve" font-family="IBM Plex Mono, Menlo, Consolas, monospace" font-size="11.8" font-weight="700" fill="#eef6f0">Paste unstructured AP email / vendor note and press Enter:</text>
-<line x1="70.8" y1="225.0" x2="633.2" y2="225.0" stroke="#eef6f0" stroke-opacity="0.45" stroke-width="1"/>
-<text x="70.8" y="222.5" xml:space="preserve" font-family="IBM Plex Mono, Menlo, Consolas, monospace" font-size="11.8" font-weight="700" fill="#eef6f0">CREDIT MEMO CM-2026-419 against original invoice INV-88102.                 </text>
-<line x1="70.8" y1="239.5" x2="633.2" y2="239.5" stroke="#eef6f0" stroke-opacity="0.45" stroke-width="1"/>
-<text x="70.8" y="237.0" xml:space="preserve" font-family="IBM Plex Mono, Menlo, Consolas, monospace" font-size="11.8" font-weight="700" fill="#eef6f0">Issuing credit of $310.25 for 5 short-shipped server rails                  </text>
-<line x1="70.8" y1="254.0" x2="633.2" y2="254.0" stroke="#eef6f0" stroke-opacity="0.45" stroke-width="1"/>
-<text x="70.8" y="251.5" xml:space="preserve" font-family="IBM Plex Mono, Menlo, Consolas, monospace" font-size="11.8" font-weight="700" fill="#eef6f0">reported on dock receipt 77 (warehouse Berlin).                             </text>
-<line x1="70.8" y1="268.5" x2="633.2" y2="268.5" stroke="#eef6f0" stroke-opacity="0.45" stroke-width="1"/>
-<text x="63.4" y="295.0" xml:space="preserve" font-family="IBM Plex Mono, Menlo, Consolas, monospace" font-size="11.8" font-weight="700" fill="#43c9cf">Recent Db2 Rows (AP_DOCS)</text>
-<text x="463.0" y="295.0" xml:space="preserve" font-family="IBM Plex Mono, Menlo, Consolas, monospace" font-size="11.8" font-weight="700" fill="#43c9cf">Total Posted:</text>
-<text x="566.6" y="295.0" xml:space="preserve" font-family="IBM Plex Mono, Menlo, Consolas, monospace" font-size="11.8" font-weight="700" fill="#eef6f0">    0</text>
-<line x1="63.4" y1="312.0" x2="566.6" y2="312.0" stroke="#43c9cf" stroke-opacity="0.45" stroke-width="1"/>
-<text x="63.4" y="309.5" xml:space="preserve" font-family="IBM Plex Mono, Menlo, Consolas, monospace" font-size="11.8" font-weight="700" fill="#43c9cf">ID   Kind          Doc No         Ref/Vendor         Amount  Summary</text>
-<text x="56.0" y="425.5" xml:space="preserve" font-family="IBM Plex Mono, Menlo, Consolas, monospace" font-size="11.8" font-weight="400" fill="#39d16f"> Loaded Credit Memo sample. Press Enter to parse via live BAML.                 </text>
-<text x="63.4" y="454.5" xml:space="preserve" font-family="IBM Plex Mono, Menlo, Consolas, monospace" font-size="11.8" font-weight="700" fill="#43c9cf">Enter=Parse w/BAML  F5=Credit  F7=Invoice  F8=Bad(12,50)  F3=Exit</text>
-<rect x="61.4" y="211.0" width="573.8" height="43.0" rx="3.5" fill="#43c9cf" fill-opacity="0.08" stroke="#43c9cf" stroke-width="1.25" stroke-dasharray="4 2"/>
-<rect x="506.0" y="193.5" width="129.2" height="15.5" rx="3" fill="#43c9cf"/>
-<text x="570.6" y="204.5" text-anchor="middle" font-family="IBM Plex Sans, Helvetica Neue, Arial, sans-serif" font-size="10" font-weight="700" fill="#0a0e0c">Unstructured prose</text>
-<rect x="453.6" y="283.5" width="166.8" height="14.0" rx="3.5" fill="#6ea8ff" fill-opacity="0.08" stroke="#6ea8ff" stroke-width="1.25" stroke-dasharray="4 2"/>
-<rect x="478.4" y="266.0" width="142.0" height="15.5" rx="3" fill="#6ea8ff"/>
-<text x="549.4" y="277.0" text-anchor="middle" font-family="IBM Plex Sans, Helvetica Neue, Arial, sans-serif" font-size="10" font-weight="700" fill="#ffffff">Db2 AP_DOCS count: 0</text>
-<rect x="698" y="74" width="648" height="439" rx="10" fill="#ffffff" stroke="#d8dce3" stroke-width="1" filter="url(#shadow)"/>
-<circle cx="726" cy="100" r="13" fill="#1d4fb8"/>
-<text x="726" y="105" text-anchor="middle" font-family="IBM Plex Mono, Menlo, monospace" font-size="13" font-weight="700" fill="#ffffff">2</text>
-<text x="748" y="99" font-family="IBM Plex Sans, Helvetica Neue, Arial, sans-serif" font-size="15" font-weight="700" fill="#161a21">Live LLM → Tagged Union Arm 1 (CreditMemo)</text>
-<text x="748" y="117" font-family="IBM Plex Sans, Helvetica Neue, Arial, sans-serif" font-size="11.5" fill="#5d6676">RPG blocks on Keyed *DTAQ → live LLM → BAMLRT SAP populates CreditMemo via DATA-INTO (3.71s).</text>
-<rect x="714" y="132" width="616" height="355" rx="7" fill="#0a0e0c" stroke="#1e2923" stroke-width="2"/>
-<text x="733.4" y="150.0" xml:space="preserve" font-family="IBM Plex Mono, Menlo, Consolas, monospace" font-size="11.8" font-weight="700" fill="#43c9cf">APCOPILOT</text>
-<text x="866.6" y="150.0" xml:space="preserve" font-family="IBM Plex Mono, Menlo, Consolas, monospace" font-size="11.8" font-weight="700" fill="#eef6f0">BAML Extraction Review - Confirm Db2 Post</text>
-<text x="1244.0" y="150.0" xml:space="preserve" font-family="IBM Plex Mono, Menlo, Consolas, monospace" font-size="11.8" font-weight="700" fill="#43c9cf">26-12-05</text>
-<text x="733.4" y="164.5" xml:space="preserve" font-family="IBM Plex Mono, Menlo, Consolas, monospace" font-size="11.8" font-weight="400" fill="#43c9cf">Parsed via BAMLRT SAP -&gt; RPG DATA-INTO (countprefix=num_)</text>
-<text x="1244.0" y="164.5" xml:space="preserve" font-family="IBM Plex Mono, Menlo, Consolas, monospace" font-size="11.8" font-weight="700" fill="#43c9cf">PUB400  </text>
-<text x="733.4" y="193.5" xml:space="preserve" font-family="IBM Plex Mono, Menlo, Consolas, monospace" font-size="11.8" font-weight="700" fill="#43c9cf">Tagged Union Variant  . . :</text>
-<text x="948.0" y="193.5" xml:space="preserve" font-family="IBM Plex Mono, Menlo, Consolas, monospace" font-size="11.8" font-weight="700" fill="#eef6f0">CreditMemo          </text>
-<text x="733.4" y="222.5" xml:space="preserve" font-family="IBM Plex Mono, Menlo, Consolas, monospace" font-size="11.8" font-weight="700" fill="#43c9cf">Document Number . . . . . :</text>
-<text x="948.0" y="222.5" xml:space="preserve" font-family="IBM Plex Mono, Menlo, Consolas, monospace" font-size="11.8" font-weight="400" fill="#43c9cf">CM-2026-419             </text>
-<text x="733.4" y="237.0" xml:space="preserve" font-family="IBM Plex Mono, Menlo, Consolas, monospace" font-size="11.8" font-weight="700" fill="#43c9cf">Vendor ID / Orig Invoice  :</text>
-<text x="948.0" y="237.0" xml:space="preserve" font-family="IBM Plex Mono, Menlo, Consolas, monospace" font-size="11.8" font-weight="400" fill="#43c9cf">INV-88102               </text>
-<text x="733.4" y="251.5" xml:space="preserve" font-family="IBM Plex Mono, Menlo, Consolas, monospace" font-size="11.8" font-weight="700" fill="#43c9cf">Amount (PACKED 13:2)  . . :</text>
-<text x="948.0" y="251.5" xml:space="preserve" font-family="IBM Plex Mono, Menlo, Consolas, monospace" font-size="11.8" font-weight="700" fill="#f4d35e">           310.25 </text>
-<text x="733.4" y="266.0" xml:space="preserve" font-family="IBM Plex Mono, Menlo, Consolas, monospace" font-size="11.8" font-weight="700" fill="#43c9cf">Optional Field Present  . :</text>
-<text x="933.2" y="266.0" xml:space="preserve" font-family="IBM Plex Mono, Menlo, Consolas, monospace" font-size="11.8" font-weight="400" fill="#39d16f">  num_orig_invoice = 1 (present)                    </text>
-<text x="733.4" y="295.0" xml:space="preserve" font-family="IBM Plex Mono, Menlo, Consolas, monospace" font-size="11.8" font-weight="700" fill="#43c9cf">Summary / Reason (UTF-8)  :</text>
-<text x="755.6" y="309.5" xml:space="preserve" font-family="IBM Plex Mono, Menlo, Consolas, monospace" font-size="11.8" font-weight="700" fill="#eef6f0">5 short-shipped server rails reported on dock receipt 77 (wa</text>
-<text x="755.6" y="324.0" xml:space="preserve" font-family="IBM Plex Mono, Menlo, Consolas, monospace" font-size="11.8" font-weight="700" fill="#eef6f0">rehouse Berlin)                                             </text>
-<text x="733.4" y="353.0" xml:space="preserve" font-family="IBM Plex Mono, Menlo, Consolas, monospace" font-size="11.8" font-weight="700" fill="#43c9cf">Original Free-Text Input  :</text>
-<text x="726.0" y="367.5" xml:space="preserve" font-family="IBM Plex Mono, Menlo, Consolas, monospace" font-size="11.8" font-weight="400" fill="#39d16f">   CREDIT MEMO CM-2026-419 against original invoice INV-88102. Issuing credit   </text>
-<text x="726.0" y="382.0" xml:space="preserve" font-family="IBM Plex Mono, Menlo, Consolas, monospace" font-size="11.8" font-weight="400" fill="#39d16f">    of $310.25 for 5 short-shipped server rails reported on dock receipt 77 (   </text>
-<text x="733.4" y="411.0" xml:space="preserve" font-family="IBM Plex Mono, Menlo, Consolas, monospace" font-size="11.8" font-weight="700" fill="#f4d35e">Review exact PACKED(13:2) amount above before posting to Db2.</text>
-<text x="733.4" y="454.5" xml:space="preserve" font-family="IBM Plex Mono, Menlo, Consolas, monospace" font-size="11.8" font-weight="700" fill="#43c9cf">F6=Post to Db2 (AP_DOCS)     F12=Cancel / Edit     F3=Exit</text>
-<rect x="931.2" y="182.0" width="122.4" height="14.0" rx="3.5" fill="#eef6f0" fill-opacity="0.08" stroke="#eef6f0" stroke-width="1.25" stroke-dasharray="4 2"/>
-<rect x="1061.6" y="181.5" width="148.4" height="15.5" rx="3" fill="#eef6f0"/>
-<text x="1135.8" y="192.5" text-anchor="middle" font-family="IBM Plex Sans, Helvetica Neue, Arial, sans-serif" font-size="10" font-weight="700" fill="#0a0e0c">Union arm: CreditMemo</text>
-<rect x="931.2" y="240.0" width="159.4" height="14.0" rx="3.5" fill="#f4d35e" fill-opacity="0.08" stroke="#f4d35e" stroke-width="1.25" stroke-dasharray="4 2"/>
-<rect x="1098.6" y="239.5" width="129.2" height="15.5" rx="3" fill="#f4d35e"/>
-<text x="1163.2" y="250.5" text-anchor="middle" font-family="IBM Plex Sans, Helvetica Neue, Arial, sans-serif" font-size="10" font-weight="700" fill="#0a0e0c">Exact PACKED(13:2)</text>
-<rect x="931.2" y="254.5" width="263.0" height="14.0" rx="3.5" fill="#39d16f" fill-opacity="0.08" stroke="#39d16f" stroke-width="1.25" stroke-dasharray="4 2"/>
-<rect x="1202.2" y="254.0" width="116.4" height="15.5" rx="3" fill="#39d16f"/>
-<text x="1260.4" y="265.0" text-anchor="middle" font-family="IBM Plex Sans, Helvetica Neue, Arial, sans-serif" font-size="10" font-weight="700" fill="#0a0e0c">countprefix=num_</text>
-<rect x="28" y="535" width="648" height="439" rx="10" fill="#ffffff" stroke="#d8dce3" stroke-width="1" filter="url(#shadow)"/>
-<circle cx="56" cy="561" r="13" fill="#1d4fb8"/>
-<text x="56" y="566" text-anchor="middle" font-family="IBM Plex Mono, Menlo, monospace" font-size="13" font-weight="700" fill="#ffffff">3</text>
-<text x="78" y="560" font-family="IBM Plex Sans, Helvetica Neue, Arial, sans-serif" font-size="15" font-weight="700" fill="#161a21">Live LLM → Tagged Union Arm 2 (VendorInvoice)</text>
-<text x="78" y="578" font-family="IBM Plex Sans, Helvetica Neue, Arial, sans-serif" font-size="11.5" fill="#5d6676">After F6 posts CreditMemo to Db2, a second email resolves the VendorInvoice arm (2.93s).</text>
-<rect x="44" y="593" width="616" height="355" rx="7" fill="#0a0e0c" stroke="#1e2923" stroke-width="2"/>
-<text x="63.4" y="611.0" xml:space="preserve" font-family="IBM Plex Mono, Menlo, Consolas, monospace" font-size="11.8" font-weight="700" fill="#43c9cf">APCOPILOT</text>
-<text x="196.6" y="611.0" xml:space="preserve" font-family="IBM Plex Mono, Menlo, Consolas, monospace" font-size="11.8" font-weight="700" fill="#eef6f0">BAML Extraction Review - Confirm Db2 Post</text>
-<text x="574.0" y="611.0" xml:space="preserve" font-family="IBM Plex Mono, Menlo, Consolas, monospace" font-size="11.8" font-weight="700" fill="#43c9cf">26-12-05</text>
-<text x="63.4" y="625.5" xml:space="preserve" font-family="IBM Plex Mono, Menlo, Consolas, monospace" font-size="11.8" font-weight="400" fill="#43c9cf">Parsed via BAMLRT SAP -&gt; RPG DATA-INTO (countprefix=num_)</text>
-<text x="574.0" y="625.5" xml:space="preserve" font-family="IBM Plex Mono, Menlo, Consolas, monospace" font-size="11.8" font-weight="700" fill="#43c9cf">PUB400  </text>
-<text x="63.4" y="654.5" xml:space="preserve" font-family="IBM Plex Mono, Menlo, Consolas, monospace" font-size="11.8" font-weight="700" fill="#43c9cf">Tagged Union Variant  . . :</text>
-<text x="278.0" y="654.5" xml:space="preserve" font-family="IBM Plex Mono, Menlo, Consolas, monospace" font-size="11.8" font-weight="700" fill="#eef6f0">VendorInvoice       </text>
-<text x="63.4" y="683.5" xml:space="preserve" font-family="IBM Plex Mono, Menlo, Consolas, monospace" font-size="11.8" font-weight="700" fill="#43c9cf">Document Number . . . . . :</text>
-<text x="278.0" y="683.5" xml:space="preserve" font-family="IBM Plex Mono, Menlo, Consolas, monospace" font-size="11.8" font-weight="400" fill="#43c9cf">INV-99042               </text>
-<text x="63.4" y="698.0" xml:space="preserve" font-family="IBM Plex Mono, Menlo, Consolas, monospace" font-size="11.8" font-weight="700" fill="#43c9cf">Vendor ID / Orig Invoice  :</text>
-<text x="278.0" y="698.0" xml:space="preserve" font-family="IBM Plex Mono, Menlo, Consolas, monospace" font-size="11.8" font-weight="400" fill="#43c9cf">ACME-DE                 </text>
-<text x="63.4" y="712.5" xml:space="preserve" font-family="IBM Plex Mono, Menlo, Consolas, monospace" font-size="11.8" font-weight="700" fill="#43c9cf">Amount (PACKED 13:2)  . . :</text>
-<text x="278.0" y="712.5" xml:space="preserve" font-family="IBM Plex Mono, Menlo, Consolas, monospace" font-size="11.8" font-weight="700" fill="#f4d35e">         1,250.00 </text>
-<text x="63.4" y="727.0" xml:space="preserve" font-family="IBM Plex Mono, Menlo, Consolas, monospace" font-size="11.8" font-weight="700" fill="#43c9cf">Optional Field Present  . :</text>
-<text x="263.2" y="727.0" xml:space="preserve" font-family="IBM Plex Mono, Menlo, Consolas, monospace" font-size="11.8" font-weight="400" fill="#39d16f">  num_po_ref = 1 (PO-7741)                          </text>
-<text x="63.4" y="756.0" xml:space="preserve" font-family="IBM Plex Mono, Menlo, Consolas, monospace" font-size="11.8" font-weight="700" fill="#43c9cf">Summary / Reason (UTF-8)  :</text>
-<text x="85.6" y="770.5" xml:space="preserve" font-family="IBM Plex Mono, Menlo, Consolas, monospace" font-size="11.8" font-weight="700" fill="#eef6f0">PO Ref: PO-7741                                             </text>
-<text x="63.4" y="814.0" xml:space="preserve" font-family="IBM Plex Mono, Menlo, Consolas, monospace" font-size="11.8" font-weight="700" fill="#43c9cf">Original Free-Text Input  :</text>
-<text x="56.0" y="828.5" xml:space="preserve" font-family="IBM Plex Mono, Menlo, Consolas, monospace" font-size="11.8" font-weight="400" fill="#39d16f">   Vendor ACME-DE submitting Invoice INV-99042 for pallet shipment. Amount du   </text>
-<text x="56.0" y="843.0" xml:space="preserve" font-family="IBM Plex Mono, Menlo, Consolas, monospace" font-size="11.8" font-weight="400" fill="#39d16f">   e: $1,250.00 referencing Purchase Order PO-7741. Net 30 terms; please post   </text>
-<text x="63.4" y="872.0" xml:space="preserve" font-family="IBM Plex Mono, Menlo, Consolas, monospace" font-size="11.8" font-weight="700" fill="#f4d35e">Review exact PACKED(13:2) amount above before posting to Db2.</text>
-<text x="63.4" y="915.5" xml:space="preserve" font-family="IBM Plex Mono, Menlo, Consolas, monospace" font-size="11.8" font-weight="700" fill="#43c9cf">F6=Post to Db2 (AP_DOCS)     F12=Cancel / Edit     F3=Exit</text>
-<rect x="261.2" y="643.0" width="144.6" height="14.0" rx="3.5" fill="#eef6f0" fill-opacity="0.08" stroke="#eef6f0" stroke-width="1.25" stroke-dasharray="4 2"/>
-<rect x="413.8" y="642.5" width="167.6" height="15.5" rx="3" fill="#eef6f0"/>
-<text x="497.6" y="653.5" text-anchor="middle" font-family="IBM Plex Sans, Helvetica Neue, Arial, sans-serif" font-size="10" font-weight="700" fill="#0a0e0c">Union arm: VendorInvoice</text>
-<rect x="261.2" y="701.0" width="159.4" height="14.0" rx="3.5" fill="#f4d35e" fill-opacity="0.08" stroke="#f4d35e" stroke-width="1.25" stroke-dasharray="4 2"/>
-<rect x="428.6" y="700.5" width="129.2" height="15.5" rx="3" fill="#f4d35e"/>
-<text x="493.2" y="711.5" text-anchor="middle" font-family="IBM Plex Sans, Helvetica Neue, Arial, sans-serif" font-size="10" font-weight="700" fill="#0a0e0c">Exact PACKED(13:2)</text>
-<rect x="261.2" y="715.5" width="218.6" height="14.0" rx="3.5" fill="#39d16f" fill-opacity="0.08" stroke="#39d16f" stroke-width="1.25" stroke-dasharray="4 2"/>
-<rect x="487.8" y="715.0" width="142.0" height="15.5" rx="3" fill="#39d16f"/>
-<text x="558.8" y="726.0" text-anchor="middle" font-family="IBM Plex Sans, Helvetica Neue, Arial, sans-serif" font-size="10" font-weight="700" fill="#0a0e0c">Optional PO captured</text>
-<rect x="698" y="535" width="648" height="439" rx="10" fill="#ffffff" stroke="#d8dce3" stroke-width="1" filter="url(#shadow)"/>
-<circle cx="726" cy="561" r="13" fill="#0b6b3a"/>
-<text x="726" y="566" text-anchor="middle" font-family="IBM Plex Mono, Menlo, monospace" font-size="13" font-weight="700" fill="#ffffff">4</text>
-<text x="748" y="560" font-family="IBM Plex Sans, Helvetica Neue, Arial, sans-serif" font-size="15" font-weight="700" fill="#161a21">Posted to Db2 + Fail-Loud Financial Guard</text>
-<text x="748" y="578" font-family="IBM Plex Sans, Helvetica Neue, Arial, sans-serif" font-size="11.5" fill="#5d6676">Both rows live in Db2 AP_DOCS; ambiguous European decimal &quot;12,50&quot; is rejected cleanly (never 1250.00).</text>
-<rect x="714" y="593" width="616" height="355" rx="7" fill="#0a0e0c" stroke="#1e2923" stroke-width="2"/>
-<text x="733.4" y="611.0" xml:space="preserve" font-family="IBM Plex Mono, Menlo, Consolas, monospace" font-size="11.8" font-weight="700" fill="#43c9cf">APCOPILOT</text>
-<text x="874.0" y="611.0" xml:space="preserve" font-family="IBM Plex Mono, Menlo, Consolas, monospace" font-size="11.8" font-weight="700" fill="#eef6f0">IBM i BAML - 5250 AP Document Copilot</text>
-<text x="1244.0" y="611.0" xml:space="preserve" font-family="IBM Plex Mono, Menlo, Consolas, monospace" font-size="11.8" font-weight="700" fill="#43c9cf">26-12-05</text>
-<text x="733.4" y="625.5" xml:space="preserve" font-family="IBM Plex Mono, Menlo, Consolas, monospace" font-size="11.8" font-weight="400" fill="#43c9cf">Runtime: BAMLRT (*SRVPGM/TIMI) -&gt; Keyed *DTAQ -&gt; Live LLM</text>
-<text x="1244.0" y="625.5" xml:space="preserve" font-family="IBM Plex Mono, Menlo, Consolas, monospace" font-size="11.8" font-weight="700" fill="#43c9cf">PUB400  </text>
-<text x="733.4" y="654.5" xml:space="preserve" font-family="IBM Plex Mono, Menlo, Consolas, monospace" font-size="11.8" font-weight="700" fill="#eef6f0">Paste unstructured AP email / vendor note and press Enter:</text>
-<line x1="740.8" y1="686.0" x2="1303.2" y2="686.0" stroke="#eef6f0" stroke-opacity="0.45" stroke-width="1"/>
-<text x="740.8" y="683.5" xml:space="preserve" font-family="IBM Plex Mono, Menlo, Consolas, monospace" font-size="11.8" font-weight="700" fill="#eef6f0">{&quot;invoice_no&quot;:&quot;INV-DE99&quot;,&quot;vendor_id&quot;:&quot;BERLIN-01&quot;,&quot;amount_due&quot;:&quot;12,50&quot;}      </text>
-<line x1="740.8" y1="700.5" x2="1303.2" y2="700.5" stroke="#eef6f0" stroke-opacity="0.45" stroke-width="1"/>
-<line x1="740.8" y1="715.0" x2="1303.2" y2="715.0" stroke="#eef6f0" stroke-opacity="0.45" stroke-width="1"/>
-<line x1="740.8" y1="729.5" x2="1303.2" y2="729.5" stroke="#eef6f0" stroke-opacity="0.45" stroke-width="1"/>
-<text x="733.4" y="756.0" xml:space="preserve" font-family="IBM Plex Mono, Menlo, Consolas, monospace" font-size="11.8" font-weight="700" fill="#43c9cf">Recent Db2 Rows (AP_DOCS)</text>
-<text x="1133.0" y="756.0" xml:space="preserve" font-family="IBM Plex Mono, Menlo, Consolas, monospace" font-size="11.8" font-weight="700" fill="#43c9cf">Total Posted:</text>
-<text x="1236.6" y="756.0" xml:space="preserve" font-family="IBM Plex Mono, Menlo, Consolas, monospace" font-size="11.8" font-weight="700" fill="#eef6f0">    2</text>
-<line x1="733.4" y1="773.0" x2="1236.6" y2="773.0" stroke="#43c9cf" stroke-opacity="0.45" stroke-width="1"/>
-<text x="733.4" y="770.5" xml:space="preserve" font-family="IBM Plex Mono, Menlo, Consolas, monospace" font-size="11.8" font-weight="700" fill="#43c9cf">ID   Kind          Doc No         Ref/Vendor         Amount  Summary</text>
-<text x="726.0" y="785.0" xml:space="preserve" font-family="IBM Plex Mono, Menlo, Consolas, monospace" font-size="11.8" font-weight="400" fill="#39d16f"> 2    VendorInvoice INV-99042      ACME-DE          1,250.00 PO Ref: PO-7741    </text>
-<text x="726.0" y="799.5" xml:space="preserve" font-family="IBM Plex Mono, Menlo, Consolas, monospace" font-size="11.8" font-weight="400" fill="#39d16f"> 1    CreditMemo    CM-2026-419    INV-88102          310.25 5 short-shipped    </text>
-<text x="733.4" y="872.0" xml:space="preserve" font-family="IBM Plex Mono, Menlo, Consolas, monospace" font-size="11.8" font-weight="700" fill="#ff5c5c">BAML REJECTED (rc=10): Value did not match any union variant                </text>
-<text x="733.4" y="915.5" xml:space="preserve" font-family="IBM Plex Mono, Menlo, Consolas, monospace" font-size="11.8" font-weight="700" fill="#43c9cf">Enter=Parse w/BAML  F5=Credit  F7=Invoice  F8=Bad(12,50)  F3=Exit</text>
-<rect x="724.0" y="773.5" width="581.2" height="28.5" rx="3.5" fill="#39d16f" fill-opacity="0.08" stroke="#39d16f" stroke-width="1.25" stroke-dasharray="4 2"/>
-<rect x="1141.6" y="806.0" width="180.4" height="15.5" rx="3" fill="#39d16f"/>
-<text x="1231.8" y="817.0" text-anchor="middle" font-family="IBM Plex Sans, Helvetica Neue, Arial, sans-serif" font-size="10" font-weight="700" fill="#0a0e0c">2 live rows in Db2 AP_DOCS</text>
-<rect x="724.0" y="860.5" width="477.6" height="14.0" rx="3.5" fill="#ff5c5c" fill-opacity="0.08" stroke="#ff5c5c" stroke-width="1.25" stroke-dasharray="4 2"/>
-<rect x="1186.4" y="860.0" width="135.6" height="15.5" rx="3" fill="#ff5c5c"/>
-<text x="1254.2" y="871.0" text-anchor="middle" font-family="IBM Plex Sans, Helvetica Neue, Arial, sans-serif" font-size="10" font-weight="700" fill="#ffffff">Fail-loud SAP guard</text>
-<text x="28" y="1018" font-family="IBM Plex Mono, Menlo, monospace" font-size="10.5" fill="#5d6676">Captured live on IBM i 7.5 (zero PASE, zero outbound LPAR sockets) · github.com/apullin/ibm-i-baml</text>
+<text x="28" y="57" font-family="IBM Plex Sans, Helvetica Neue, Arial, sans-serif" font-size="13" fill="#5d6676">Real 24×80 tn5250 session: ILE RPG (APCOPILOT) → BAMLRT (*SRVPGM) → Keyed *DTAQ → Live LLM → RPG DATA-INTO → Db2 (AP_DOCS)</text>
+<rect x="28" y="74" width="648" height="481" rx="10" fill="#ffffff" stroke="#d8dce3" stroke-width="1" filter="url(#shadow)"/>
+<circle cx="56" cy="95" r="11.5" fill="#1d4fb8"/>
+<text x="56" y="99.5" text-anchor="middle" font-family="IBM Plex Mono, Menlo, monospace" font-size="12" font-weight="700" fill="#ffffff">1</text>
+<text x="76" y="100" font-family="IBM Plex Sans, Helvetica Neue, Arial, sans-serif" font-size="15" font-weight="700" fill="#161a21">Free-Text Intake on 5250</text>
+<rect x="44" y="116" width="616" height="355" rx="7" fill="#0a0e0c" stroke="#1e2923" stroke-width="2"/>
+<text x="63.4" y="134.0" xml:space="preserve" font-family="IBM Plex Mono, Menlo, Consolas, monospace" font-size="11.8" font-weight="700" fill="#43c9cf">APCOPILOT</text>
+<text x="204.0" y="134.0" xml:space="preserve" font-family="IBM Plex Mono, Menlo, Consolas, monospace" font-size="11.8" font-weight="700" fill="#eef6f0">IBM i BAML - 5250 AP Document Copilot</text>
+<text x="574.0" y="134.0" xml:space="preserve" font-family="IBM Plex Mono, Menlo, Consolas, monospace" font-size="11.8" font-weight="700" fill="#43c9cf">26-12-05</text>
+<text x="63.4" y="148.5" xml:space="preserve" font-family="IBM Plex Mono, Menlo, Consolas, monospace" font-size="11.8" font-weight="400" fill="#43c9cf">Runtime: BAMLRT (*SRVPGM/TIMI) -&gt; Keyed *DTAQ -&gt; Live LLM</text>
+<text x="574.0" y="148.5" xml:space="preserve" font-family="IBM Plex Mono, Menlo, Consolas, monospace" font-size="11.8" font-weight="700" fill="#43c9cf">PUB400  </text>
+<text x="63.4" y="177.5" xml:space="preserve" font-family="IBM Plex Mono, Menlo, Consolas, monospace" font-size="11.8" font-weight="700" fill="#eef6f0">Paste unstructured AP email / vendor note and press Enter:</text>
+<line x1="70.8" y1="209.0" x2="633.2" y2="209.0" stroke="#eef6f0" stroke-opacity="0.45" stroke-width="1"/>
+<text x="70.8" y="206.5" xml:space="preserve" font-family="IBM Plex Mono, Menlo, Consolas, monospace" font-size="11.8" font-weight="700" fill="#eef6f0">CREDIT MEMO CM-2026-419 against original invoice INV-88102.                 </text>
+<line x1="70.8" y1="223.5" x2="633.2" y2="223.5" stroke="#eef6f0" stroke-opacity="0.45" stroke-width="1"/>
+<text x="70.8" y="221.0" xml:space="preserve" font-family="IBM Plex Mono, Menlo, Consolas, monospace" font-size="11.8" font-weight="700" fill="#eef6f0">Issuing credit of $310.25 for 5 short-shipped server rails                  </text>
+<line x1="70.8" y1="238.0" x2="633.2" y2="238.0" stroke="#eef6f0" stroke-opacity="0.45" stroke-width="1"/>
+<text x="70.8" y="235.5" xml:space="preserve" font-family="IBM Plex Mono, Menlo, Consolas, monospace" font-size="11.8" font-weight="700" fill="#eef6f0">reported on dock receipt 77 (warehouse Berlin).                             </text>
+<line x1="70.8" y1="252.5" x2="633.2" y2="252.5" stroke="#eef6f0" stroke-opacity="0.45" stroke-width="1"/>
+<text x="63.4" y="279.0" xml:space="preserve" font-family="IBM Plex Mono, Menlo, Consolas, monospace" font-size="11.8" font-weight="700" fill="#43c9cf">Recent Db2 Rows (AP_DOCS)</text>
+<text x="463.0" y="279.0" xml:space="preserve" font-family="IBM Plex Mono, Menlo, Consolas, monospace" font-size="11.8" font-weight="700" fill="#43c9cf">Total Posted:</text>
+<text x="566.6" y="279.0" xml:space="preserve" font-family="IBM Plex Mono, Menlo, Consolas, monospace" font-size="11.8" font-weight="700" fill="#eef6f0">    0</text>
+<line x1="63.4" y1="296.0" x2="566.6" y2="296.0" stroke="#43c9cf" stroke-opacity="0.45" stroke-width="1"/>
+<text x="63.4" y="293.5" xml:space="preserve" font-family="IBM Plex Mono, Menlo, Consolas, monospace" font-size="11.8" font-weight="700" fill="#43c9cf">ID   Kind          Doc No         Ref/Vendor         Amount  Summary</text>
+<text x="56.0" y="409.5" xml:space="preserve" font-family="IBM Plex Mono, Menlo, Consolas, monospace" font-size="11.8" font-weight="400" fill="#39d16f"> Loaded Credit Memo sample. Press Enter to parse via live BAML.                 </text>
+<text x="63.4" y="438.5" xml:space="preserve" font-family="IBM Plex Mono, Menlo, Consolas, monospace" font-size="11.8" font-weight="700" fill="#43c9cf">Enter=Parse w/BAML  F5=Credit  F7=Invoice  F8=Bad(12,50)  F3=Exit</text>
+<rect x="61.4" y="195.0" width="573.8" height="43.0" rx="3.5" fill="#43c9cf" fill-opacity="0.09" stroke="#43c9cf" stroke-width="1.35" stroke-dasharray="4 2"/>
+<line x1="625.2" y1="195.0" x2="625.2" y2="192.5" stroke="#43c9cf" stroke-width="1.3"/>
+<circle cx="625.2" cy="184.0" r="8.5" fill="#43c9cf" stroke="#0a0e0c" stroke-width="1.5"/>
+<text x="625.2" y="187.8" text-anchor="middle" font-family="IBM Plex Sans, Helvetica Neue, Arial, sans-serif" font-size="10.5" font-weight="800" fill="#0a0e0c">A</text>
+<rect x="453.6" y="267.5" width="166.8" height="14.0" rx="3.5" fill="#6ea8ff" fill-opacity="0.09" stroke="#6ea8ff" stroke-width="1.35" stroke-dasharray="4 2"/>
+<line x1="610.4" y1="267.5" x2="610.4" y2="265.0" stroke="#6ea8ff" stroke-width="1.3"/>
+<circle cx="610.4" cy="256.5" r="8.5" fill="#6ea8ff" stroke="#0a0e0c" stroke-width="1.5"/>
+<text x="610.4" y="260.3" text-anchor="middle" font-family="IBM Plex Sans, Helvetica Neue, Arial, sans-serif" font-size="10.5" font-weight="800" fill="#ffffff">B</text>
+<circle cx="53" cy="489.5" r="8" fill="#43c9cf"/>
+<text x="53" y="493.0" text-anchor="middle" font-family="IBM Plex Sans, Helvetica Neue, Arial, sans-serif" font-size="10" font-weight="700" fill="#ffffff">A</text>
+<text x="68" y="493.0" font-family="IBM Plex Sans, Helvetica Neue, Arial, sans-serif" font-size="11.3" fill="#2b3240">Clerk pastes an unstructured vendor email into a standard 5250 screen and presses Enter.</text>
+<circle cx="53" cy="513.5" r="8" fill="#6ea8ff"/>
+<text x="53" y="517.0" text-anchor="middle" font-family="IBM Plex Sans, Helvetica Neue, Arial, sans-serif" font-size="10" font-weight="700" fill="#ffffff">B</text>
+<text x="68" y="517.0" font-family="IBM Plex Sans, Helvetica Neue, Arial, sans-serif" font-size="11.3" fill="#2b3240">Db2 AP_DOCS starts empty (0 rows); RPG pushes the text to Keyed *DTAQ (BAMLREQ) with zero outbound sockets.</text>
+<rect x="698" y="74" width="648" height="481" rx="10" fill="#ffffff" stroke="#d8dce3" stroke-width="1" filter="url(#shadow)"/>
+<circle cx="726" cy="95" r="11.5" fill="#1d4fb8"/>
+<text x="726" y="99.5" text-anchor="middle" font-family="IBM Plex Mono, Menlo, monospace" font-size="12" font-weight="700" fill="#ffffff">2</text>
+<text x="746" y="100" font-family="IBM Plex Sans, Helvetica Neue, Arial, sans-serif" font-size="15" font-weight="700" fill="#161a21">Live LLM → CreditMemo Arm (3.71s)</text>
+<rect x="714" y="116" width="616" height="355" rx="7" fill="#0a0e0c" stroke="#1e2923" stroke-width="2"/>
+<text x="733.4" y="134.0" xml:space="preserve" font-family="IBM Plex Mono, Menlo, Consolas, monospace" font-size="11.8" font-weight="700" fill="#43c9cf">APCOPILOT</text>
+<text x="866.6" y="134.0" xml:space="preserve" font-family="IBM Plex Mono, Menlo, Consolas, monospace" font-size="11.8" font-weight="700" fill="#eef6f0">BAML Extraction Review - Confirm Db2 Post</text>
+<text x="1244.0" y="134.0" xml:space="preserve" font-family="IBM Plex Mono, Menlo, Consolas, monospace" font-size="11.8" font-weight="700" fill="#43c9cf">26-12-05</text>
+<text x="733.4" y="148.5" xml:space="preserve" font-family="IBM Plex Mono, Menlo, Consolas, monospace" font-size="11.8" font-weight="400" fill="#43c9cf">Parsed via BAMLRT SAP -&gt; RPG DATA-INTO (countprefix=num_)</text>
+<text x="1244.0" y="148.5" xml:space="preserve" font-family="IBM Plex Mono, Menlo, Consolas, monospace" font-size="11.8" font-weight="700" fill="#43c9cf">PUB400  </text>
+<text x="733.4" y="177.5" xml:space="preserve" font-family="IBM Plex Mono, Menlo, Consolas, monospace" font-size="11.8" font-weight="700" fill="#43c9cf">Tagged Union Variant  . . :</text>
+<text x="948.0" y="177.5" xml:space="preserve" font-family="IBM Plex Mono, Menlo, Consolas, monospace" font-size="11.8" font-weight="700" fill="#eef6f0">CreditMemo          </text>
+<text x="733.4" y="206.5" xml:space="preserve" font-family="IBM Plex Mono, Menlo, Consolas, monospace" font-size="11.8" font-weight="700" fill="#43c9cf">Document Number . . . . . :</text>
+<text x="948.0" y="206.5" xml:space="preserve" font-family="IBM Plex Mono, Menlo, Consolas, monospace" font-size="11.8" font-weight="400" fill="#43c9cf">CM-2026-419             </text>
+<text x="733.4" y="221.0" xml:space="preserve" font-family="IBM Plex Mono, Menlo, Consolas, monospace" font-size="11.8" font-weight="700" fill="#43c9cf">Vendor ID / Orig Invoice  :</text>
+<text x="948.0" y="221.0" xml:space="preserve" font-family="IBM Plex Mono, Menlo, Consolas, monospace" font-size="11.8" font-weight="400" fill="#43c9cf">INV-88102               </text>
+<text x="733.4" y="235.5" xml:space="preserve" font-family="IBM Plex Mono, Menlo, Consolas, monospace" font-size="11.8" font-weight="700" fill="#43c9cf">Amount (PACKED 13:2)  . . :</text>
+<text x="948.0" y="235.5" xml:space="preserve" font-family="IBM Plex Mono, Menlo, Consolas, monospace" font-size="11.8" font-weight="700" fill="#f4d35e">           310.25 </text>
+<text x="733.4" y="250.0" xml:space="preserve" font-family="IBM Plex Mono, Menlo, Consolas, monospace" font-size="11.8" font-weight="700" fill="#43c9cf">Optional Field Present  . :</text>
+<text x="933.2" y="250.0" xml:space="preserve" font-family="IBM Plex Mono, Menlo, Consolas, monospace" font-size="11.8" font-weight="400" fill="#39d16f">  num_orig_invoice = 1 (present)                    </text>
+<text x="733.4" y="279.0" xml:space="preserve" font-family="IBM Plex Mono, Menlo, Consolas, monospace" font-size="11.8" font-weight="700" fill="#43c9cf">Summary / Reason (UTF-8)  :</text>
+<text x="755.6" y="293.5" xml:space="preserve" font-family="IBM Plex Mono, Menlo, Consolas, monospace" font-size="11.8" font-weight="700" fill="#eef6f0">5 short-shipped server rails reported on dock receipt 77 (wa</text>
+<text x="755.6" y="308.0" xml:space="preserve" font-family="IBM Plex Mono, Menlo, Consolas, monospace" font-size="11.8" font-weight="700" fill="#eef6f0">rehouse Berlin)                                             </text>
+<text x="733.4" y="337.0" xml:space="preserve" font-family="IBM Plex Mono, Menlo, Consolas, monospace" font-size="11.8" font-weight="700" fill="#43c9cf">Original Free-Text Input  :</text>
+<text x="726.0" y="351.5" xml:space="preserve" font-family="IBM Plex Mono, Menlo, Consolas, monospace" font-size="11.8" font-weight="400" fill="#39d16f">   CREDIT MEMO CM-2026-419 against original invoice INV-88102. Issuing credit   </text>
+<text x="726.0" y="366.0" xml:space="preserve" font-family="IBM Plex Mono, Menlo, Consolas, monospace" font-size="11.8" font-weight="400" fill="#39d16f">    of $310.25 for 5 short-shipped server rails reported on dock receipt 77 (   </text>
+<text x="733.4" y="395.0" xml:space="preserve" font-family="IBM Plex Mono, Menlo, Consolas, monospace" font-size="11.8" font-weight="700" fill="#f4d35e">Review exact PACKED(13:2) amount above before posting to Db2.</text>
+<text x="733.4" y="438.5" xml:space="preserve" font-family="IBM Plex Mono, Menlo, Consolas, monospace" font-size="11.8" font-weight="700" fill="#43c9cf">F6=Post to Db2 (AP_DOCS)     F12=Cancel / Edit     F3=Exit</text>
+<rect x="931.2" y="166.0" width="122.4" height="14.0" rx="3.5" fill="#eef6f0" fill-opacity="0.09" stroke="#eef6f0" stroke-width="1.35" stroke-dasharray="4 2"/>
+<line x1="1053.6" y1="173.0" x2="1059.1" y2="173.0" stroke="#eef6f0" stroke-width="1.3"/>
+<circle cx="1067.6" cy="173.0" r="8.5" fill="#eef6f0" stroke="#0a0e0c" stroke-width="1.5"/>
+<text x="1067.6" y="176.8" text-anchor="middle" font-family="IBM Plex Sans, Helvetica Neue, Arial, sans-serif" font-size="10.5" font-weight="800" fill="#0a0e0c">C</text>
+<rect x="931.2" y="224.0" width="159.4" height="14.0" rx="3.5" fill="#f4d35e" fill-opacity="0.09" stroke="#f4d35e" stroke-width="1.35" stroke-dasharray="4 2"/>
+<line x1="1090.6" y1="231.0" x2="1096.1" y2="231.0" stroke="#f4d35e" stroke-width="1.3"/>
+<circle cx="1104.6" cy="231.0" r="8.5" fill="#f4d35e" stroke="#0a0e0c" stroke-width="1.5"/>
+<text x="1104.6" y="234.8" text-anchor="middle" font-family="IBM Plex Sans, Helvetica Neue, Arial, sans-serif" font-size="10.5" font-weight="800" fill="#0a0e0c">D</text>
+<rect x="931.2" y="238.5" width="263.0" height="14.0" rx="3.5" fill="#39d16f" fill-opacity="0.09" stroke="#39d16f" stroke-width="1.35" stroke-dasharray="4 2"/>
+<line x1="1194.2" y1="245.5" x2="1199.7" y2="245.5" stroke="#39d16f" stroke-width="1.3"/>
+<circle cx="1208.2" cy="245.5" r="8.5" fill="#39d16f" stroke="#0a0e0c" stroke-width="1.5"/>
+<text x="1208.2" y="249.3" text-anchor="middle" font-family="IBM Plex Sans, Helvetica Neue, Arial, sans-serif" font-size="10.5" font-weight="800" fill="#0a0e0c">E</text>
+<circle cx="723" cy="489.5" r="8" fill="#1d4fb8"/>
+<text x="723" y="493.0" text-anchor="middle" font-family="IBM Plex Sans, Helvetica Neue, Arial, sans-serif" font-size="10" font-weight="700" fill="#ffffff">C</text>
+<text x="738" y="493.0" font-family="IBM Plex Sans, Helvetica Neue, Arial, sans-serif" font-size="11.3" fill="#2b3240">BAMLRT (*SRVPGM/TIMI) receives the LLM reply on BAMLRES and resolves CreditMemo via DATA-INTO.</text>
+<circle cx="723" cy="513.5" r="8" fill="#b07d00"/>
+<text x="723" y="517.0" text-anchor="middle" font-family="IBM Plex Sans, Helvetica Neue, Arial, sans-serif" font-size="10" font-weight="700" fill="#ffffff">D</text>
+<text x="738" y="517.0" font-family="IBM Plex Sans, Helvetica Neue, Arial, sans-serif" font-size="11.3" fill="#2b3240">&quot;$310.25&quot; coerces to exact PACKED(13:2) (no float loss); (E) optional orig_invoice sets num_orig_invoice = 1.</text>
+<rect x="28" y="577" width="648" height="481" rx="10" fill="#ffffff" stroke="#d8dce3" stroke-width="1" filter="url(#shadow)"/>
+<circle cx="56" cy="598" r="11.5" fill="#1d4fb8"/>
+<text x="56" y="602.5" text-anchor="middle" font-family="IBM Plex Mono, Menlo, monospace" font-size="12" font-weight="700" fill="#ffffff">3</text>
+<text x="76" y="603" font-family="IBM Plex Sans, Helvetica Neue, Arial, sans-serif" font-size="15" font-weight="700" fill="#161a21">Live LLM → VendorInvoice Arm (2.93s)</text>
+<rect x="44" y="619" width="616" height="355" rx="7" fill="#0a0e0c" stroke="#1e2923" stroke-width="2"/>
+<text x="63.4" y="637.0" xml:space="preserve" font-family="IBM Plex Mono, Menlo, Consolas, monospace" font-size="11.8" font-weight="700" fill="#43c9cf">APCOPILOT</text>
+<text x="196.6" y="637.0" xml:space="preserve" font-family="IBM Plex Mono, Menlo, Consolas, monospace" font-size="11.8" font-weight="700" fill="#eef6f0">BAML Extraction Review - Confirm Db2 Post</text>
+<text x="574.0" y="637.0" xml:space="preserve" font-family="IBM Plex Mono, Menlo, Consolas, monospace" font-size="11.8" font-weight="700" fill="#43c9cf">26-12-05</text>
+<text x="63.4" y="651.5" xml:space="preserve" font-family="IBM Plex Mono, Menlo, Consolas, monospace" font-size="11.8" font-weight="400" fill="#43c9cf">Parsed via BAMLRT SAP -&gt; RPG DATA-INTO (countprefix=num_)</text>
+<text x="574.0" y="651.5" xml:space="preserve" font-family="IBM Plex Mono, Menlo, Consolas, monospace" font-size="11.8" font-weight="700" fill="#43c9cf">PUB400  </text>
+<text x="63.4" y="680.5" xml:space="preserve" font-family="IBM Plex Mono, Menlo, Consolas, monospace" font-size="11.8" font-weight="700" fill="#43c9cf">Tagged Union Variant  . . :</text>
+<text x="278.0" y="680.5" xml:space="preserve" font-family="IBM Plex Mono, Menlo, Consolas, monospace" font-size="11.8" font-weight="700" fill="#eef6f0">VendorInvoice       </text>
+<text x="63.4" y="709.5" xml:space="preserve" font-family="IBM Plex Mono, Menlo, Consolas, monospace" font-size="11.8" font-weight="700" fill="#43c9cf">Document Number . . . . . :</text>
+<text x="278.0" y="709.5" xml:space="preserve" font-family="IBM Plex Mono, Menlo, Consolas, monospace" font-size="11.8" font-weight="400" fill="#43c9cf">INV-99042               </text>
+<text x="63.4" y="724.0" xml:space="preserve" font-family="IBM Plex Mono, Menlo, Consolas, monospace" font-size="11.8" font-weight="700" fill="#43c9cf">Vendor ID / Orig Invoice  :</text>
+<text x="278.0" y="724.0" xml:space="preserve" font-family="IBM Plex Mono, Menlo, Consolas, monospace" font-size="11.8" font-weight="400" fill="#43c9cf">ACME-DE                 </text>
+<text x="63.4" y="738.5" xml:space="preserve" font-family="IBM Plex Mono, Menlo, Consolas, monospace" font-size="11.8" font-weight="700" fill="#43c9cf">Amount (PACKED 13:2)  . . :</text>
+<text x="278.0" y="738.5" xml:space="preserve" font-family="IBM Plex Mono, Menlo, Consolas, monospace" font-size="11.8" font-weight="700" fill="#f4d35e">         1,250.00 </text>
+<text x="63.4" y="753.0" xml:space="preserve" font-family="IBM Plex Mono, Menlo, Consolas, monospace" font-size="11.8" font-weight="700" fill="#43c9cf">Optional Field Present  . :</text>
+<text x="263.2" y="753.0" xml:space="preserve" font-family="IBM Plex Mono, Menlo, Consolas, monospace" font-size="11.8" font-weight="400" fill="#39d16f">  num_po_ref = 1 (PO-7741)                          </text>
+<text x="63.4" y="782.0" xml:space="preserve" font-family="IBM Plex Mono, Menlo, Consolas, monospace" font-size="11.8" font-weight="700" fill="#43c9cf">Summary / Reason (UTF-8)  :</text>
+<text x="85.6" y="796.5" xml:space="preserve" font-family="IBM Plex Mono, Menlo, Consolas, monospace" font-size="11.8" font-weight="700" fill="#eef6f0">PO Ref: PO-7741                                             </text>
+<text x="63.4" y="840.0" xml:space="preserve" font-family="IBM Plex Mono, Menlo, Consolas, monospace" font-size="11.8" font-weight="700" fill="#43c9cf">Original Free-Text Input  :</text>
+<text x="56.0" y="854.5" xml:space="preserve" font-family="IBM Plex Mono, Menlo, Consolas, monospace" font-size="11.8" font-weight="400" fill="#39d16f">   Vendor ACME-DE submitting Invoice INV-99042 for pallet shipment. Amount du   </text>
+<text x="56.0" y="869.0" xml:space="preserve" font-family="IBM Plex Mono, Menlo, Consolas, monospace" font-size="11.8" font-weight="400" fill="#39d16f">   e: $1,250.00 referencing Purchase Order PO-7741. Net 30 terms; please post   </text>
+<text x="63.4" y="898.0" xml:space="preserve" font-family="IBM Plex Mono, Menlo, Consolas, monospace" font-size="11.8" font-weight="700" fill="#f4d35e">Review exact PACKED(13:2) amount above before posting to Db2.</text>
+<text x="63.4" y="941.5" xml:space="preserve" font-family="IBM Plex Mono, Menlo, Consolas, monospace" font-size="11.8" font-weight="700" fill="#43c9cf">F6=Post to Db2 (AP_DOCS)     F12=Cancel / Edit     F3=Exit</text>
+<rect x="261.2" y="669.0" width="144.6" height="14.0" rx="3.5" fill="#eef6f0" fill-opacity="0.09" stroke="#eef6f0" stroke-width="1.35" stroke-dasharray="4 2"/>
+<line x1="405.8" y1="676.0" x2="411.3" y2="676.0" stroke="#eef6f0" stroke-width="1.3"/>
+<circle cx="419.8" cy="676.0" r="8.5" fill="#eef6f0" stroke="#0a0e0c" stroke-width="1.5"/>
+<text x="419.8" y="679.8" text-anchor="middle" font-family="IBM Plex Sans, Helvetica Neue, Arial, sans-serif" font-size="10.5" font-weight="800" fill="#0a0e0c">F</text>
+<rect x="261.2" y="727.0" width="159.4" height="14.0" rx="3.5" fill="#f4d35e" fill-opacity="0.09" stroke="#f4d35e" stroke-width="1.35" stroke-dasharray="4 2"/>
+<line x1="420.6" y1="734.0" x2="426.1" y2="734.0" stroke="#f4d35e" stroke-width="1.3"/>
+<circle cx="434.6" cy="734.0" r="8.5" fill="#f4d35e" stroke="#0a0e0c" stroke-width="1.5"/>
+<text x="434.6" y="737.8" text-anchor="middle" font-family="IBM Plex Sans, Helvetica Neue, Arial, sans-serif" font-size="10.5" font-weight="800" fill="#0a0e0c">G</text>
+<rect x="261.2" y="741.5" width="218.6" height="14.0" rx="3.5" fill="#39d16f" fill-opacity="0.09" stroke="#39d16f" stroke-width="1.35" stroke-dasharray="4 2"/>
+<line x1="479.8" y1="748.5" x2="485.3" y2="748.5" stroke="#39d16f" stroke-width="1.3"/>
+<circle cx="493.8" cy="748.5" r="8.5" fill="#39d16f" stroke="#0a0e0c" stroke-width="1.5"/>
+<text x="493.8" y="752.3" text-anchor="middle" font-family="IBM Plex Sans, Helvetica Neue, Arial, sans-serif" font-size="10.5" font-weight="800" fill="#0a0e0c">H</text>
+<circle cx="53" cy="992.5" r="8" fill="#1d4fb8"/>
+<text x="53" y="996.0" text-anchor="middle" font-family="IBM Plex Sans, Helvetica Neue, Arial, sans-serif" font-size="10" font-weight="700" fill="#ffffff">F</text>
+<text x="68" y="996.0" font-family="IBM Plex Sans, Helvetica Neue, Arial, sans-serif" font-size="11.3" fill="#2b3240">After F6 posts the credit memo to Db2, a second messy email automatically resolves the VendorInvoice arm.</text>
+<circle cx="53" cy="1016.5" r="8" fill="#b07d00"/>
+<text x="53" y="1020.0" text-anchor="middle" font-family="IBM Plex Sans, Helvetica Neue, Arial, sans-serif" font-size="10" font-weight="700" fill="#ffffff">G</text>
+<text x="68" y="1020.0" font-family="IBM Plex Sans, Helvetica Neue, Arial, sans-serif" font-size="11.3" fill="#2b3240">&quot;$1,250.00&quot; lands in PACKED(13:2) and (H) captures optional PO-7741 for human confirmation before posting.</text>
+<rect x="698" y="577" width="648" height="481" rx="10" fill="#ffffff" stroke="#d8dce3" stroke-width="1" filter="url(#shadow)"/>
+<circle cx="726" cy="598" r="11.5" fill="#0b6b3a"/>
+<text x="726" y="602.5" text-anchor="middle" font-family="IBM Plex Mono, Menlo, monospace" font-size="12" font-weight="700" fill="#ffffff">4</text>
+<text x="746" y="603" font-family="IBM Plex Sans, Helvetica Neue, Arial, sans-serif" font-size="15" font-weight="700" fill="#161a21">In-Situ Db2 Resolution + Fail-Loud Guard</text>
+<rect x="714" y="619" width="616" height="355" rx="7" fill="#0a0e0c" stroke="#1e2923" stroke-width="2"/>
+<text x="733.4" y="637.0" xml:space="preserve" font-family="IBM Plex Mono, Menlo, Consolas, monospace" font-size="11.8" font-weight="700" fill="#43c9cf">APCOPILOT</text>
+<text x="874.0" y="637.0" xml:space="preserve" font-family="IBM Plex Mono, Menlo, Consolas, monospace" font-size="11.8" font-weight="700" fill="#eef6f0">IBM i BAML - 5250 AP Document Copilot</text>
+<text x="1244.0" y="637.0" xml:space="preserve" font-family="IBM Plex Mono, Menlo, Consolas, monospace" font-size="11.8" font-weight="700" fill="#43c9cf">26-12-05</text>
+<text x="733.4" y="651.5" xml:space="preserve" font-family="IBM Plex Mono, Menlo, Consolas, monospace" font-size="11.8" font-weight="400" fill="#43c9cf">Runtime: BAMLRT (*SRVPGM/TIMI) -&gt; Keyed *DTAQ -&gt; Live LLM</text>
+<text x="1244.0" y="651.5" xml:space="preserve" font-family="IBM Plex Mono, Menlo, Consolas, monospace" font-size="11.8" font-weight="700" fill="#43c9cf">PUB400  </text>
+<text x="733.4" y="680.5" xml:space="preserve" font-family="IBM Plex Mono, Menlo, Consolas, monospace" font-size="11.8" font-weight="700" fill="#eef6f0">Paste unstructured AP email / vendor note and press Enter:</text>
+<line x1="740.8" y1="712.0" x2="1303.2" y2="712.0" stroke="#eef6f0" stroke-opacity="0.45" stroke-width="1"/>
+<text x="740.8" y="709.5" xml:space="preserve" font-family="IBM Plex Mono, Menlo, Consolas, monospace" font-size="11.8" font-weight="700" fill="#eef6f0">{&quot;invoice_no&quot;:&quot;INV-DE99&quot;,&quot;vendor_id&quot;:&quot;BERLIN-01&quot;,&quot;amount_due&quot;:&quot;12,50&quot;}      </text>
+<line x1="740.8" y1="726.5" x2="1303.2" y2="726.5" stroke="#eef6f0" stroke-opacity="0.45" stroke-width="1"/>
+<line x1="740.8" y1="741.0" x2="1303.2" y2="741.0" stroke="#eef6f0" stroke-opacity="0.45" stroke-width="1"/>
+<line x1="740.8" y1="755.5" x2="1303.2" y2="755.5" stroke="#eef6f0" stroke-opacity="0.45" stroke-width="1"/>
+<text x="733.4" y="782.0" xml:space="preserve" font-family="IBM Plex Mono, Menlo, Consolas, monospace" font-size="11.8" font-weight="700" fill="#43c9cf">Recent Db2 Rows (AP_DOCS)</text>
+<text x="1133.0" y="782.0" xml:space="preserve" font-family="IBM Plex Mono, Menlo, Consolas, monospace" font-size="11.8" font-weight="700" fill="#43c9cf">Total Posted:</text>
+<text x="1236.6" y="782.0" xml:space="preserve" font-family="IBM Plex Mono, Menlo, Consolas, monospace" font-size="11.8" font-weight="700" fill="#eef6f0">    2</text>
+<line x1="733.4" y1="799.0" x2="1236.6" y2="799.0" stroke="#43c9cf" stroke-opacity="0.45" stroke-width="1"/>
+<text x="733.4" y="796.5" xml:space="preserve" font-family="IBM Plex Mono, Menlo, Consolas, monospace" font-size="11.8" font-weight="700" fill="#43c9cf">ID   Kind          Doc No         Ref/Vendor         Amount  Summary</text>
+<text x="726.0" y="811.0" xml:space="preserve" font-family="IBM Plex Mono, Menlo, Consolas, monospace" font-size="11.8" font-weight="400" fill="#39d16f"> 2    VendorInvoice INV-99042      ACME-DE          1,250.00 PO Ref: PO-7741    </text>
+<text x="726.0" y="825.5" xml:space="preserve" font-family="IBM Plex Mono, Menlo, Consolas, monospace" font-size="11.8" font-weight="400" fill="#39d16f"> 1    CreditMemo    CM-2026-419    INV-88102          310.25 5 short-shipped    </text>
+<text x="733.4" y="898.0" xml:space="preserve" font-family="IBM Plex Mono, Menlo, Consolas, monospace" font-size="11.8" font-weight="700" fill="#ff5c5c">BAML REJECTED (rc=10): Value did not match any union variant                </text>
+<text x="733.4" y="941.5" xml:space="preserve" font-family="IBM Plex Mono, Menlo, Consolas, monospace" font-size="11.8" font-weight="700" fill="#43c9cf">Enter=Parse w/BAML  F5=Credit  F7=Invoice  F8=Bad(12,50)  F3=Exit</text>
+<rect x="731.4" y="698.0" width="544.2" height="14.0" rx="3.5" fill="#f4d35e" fill-opacity="0.09" stroke="#f4d35e" stroke-width="1.35" stroke-dasharray="4 2"/>
+<line x1="1265.6" y1="712.0" x2="1265.6" y2="714.5" stroke="#f4d35e" stroke-width="1.3"/>
+<circle cx="1265.6" cy="723.0" r="8.5" fill="#f4d35e" stroke="#0a0e0c" stroke-width="1.5"/>
+<text x="1265.6" y="726.8" text-anchor="middle" font-family="IBM Plex Sans, Helvetica Neue, Arial, sans-serif" font-size="10.5" font-weight="800" fill="#0a0e0c">I</text>
+<rect x="724.0" y="799.5" width="581.2" height="28.5" rx="3.5" fill="#39d16f" fill-opacity="0.09" stroke="#39d16f" stroke-width="1.35" stroke-dasharray="4 2"/>
+<line x1="1295.2" y1="828.0" x2="1295.2" y2="830.5" stroke="#39d16f" stroke-width="1.3"/>
+<circle cx="1295.2" cy="839.0" r="8.5" fill="#39d16f" stroke="#0a0e0c" stroke-width="1.5"/>
+<text x="1295.2" y="842.8" text-anchor="middle" font-family="IBM Plex Sans, Helvetica Neue, Arial, sans-serif" font-size="10.5" font-weight="800" fill="#0a0e0c">J</text>
+<rect x="724.0" y="886.5" width="477.6" height="14.0" rx="3.5" fill="#ff5c5c" fill-opacity="0.09" stroke="#ff5c5c" stroke-width="1.35" stroke-dasharray="4 2"/>
+<line x1="1201.6" y1="893.5" x2="1207.1" y2="893.5" stroke="#ff5c5c" stroke-width="1.3"/>
+<circle cx="1215.6" cy="893.5" r="8.5" fill="#ff5c5c" stroke="#0a0e0c" stroke-width="1.5"/>
+<text x="1215.6" y="897.3" text-anchor="middle" font-family="IBM Plex Sans, Helvetica Neue, Arial, sans-serif" font-size="10.5" font-weight="800" fill="#ffffff">K</text>
+<circle cx="723" cy="992.5" r="8" fill="#0b6b3a"/>
+<text x="723" y="996.0" text-anchor="middle" font-family="IBM Plex Sans, Helvetica Neue, Arial, sans-serif" font-size="10" font-weight="700" fill="#ffffff">J</text>
+<text x="738" y="996.0" font-family="IBM Plex Sans, Helvetica Neue, Arial, sans-serif" font-size="11.3" fill="#2b3240">Resolution happens in-situ: both verified records now live in Db2 AP_DOCS (Total Posted: 2).</text>
+<circle cx="723" cy="1016.5" r="8" fill="#c92a2a"/>
+<text x="723" y="1020.0" text-anchor="middle" font-family="IBM Plex Sans, Helvetica Neue, Arial, sans-serif" font-size="10" font-weight="700" fill="#ffffff">I</text>
+<text x="738" y="1020.0" font-family="IBM Plex Sans, Helvetica Neue, Arial, sans-serif" font-size="11.3" fill="#2b3240">(I → K) Ambiguous decimal &quot;12,50&quot; is rejected loudly on-screen (rc=10) — never silently posted as 1250.00.</text>
+<text x="28" y="1102" font-family="IBM Plex Mono, Menlo, monospace" font-size="10.5" fill="#5d6676">Captured live on IBM i 7.5 (zero PASE, zero outbound LPAR sockets) · github.com/apullin/ibm-i-baml</text>
 </svg>
