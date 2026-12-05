@@ -2,37 +2,31 @@
 
 **Native [BAML](https://github.com/BoundaryML/baml) compiler and TIMI / ILE C Schema-Aligned Parser runtime for IBM i 7.5+.**
 
-Write schema-first LLM functions in `.baml`; `baml_ibmi` compiles them into EBCDIC-invariant `**free` ILE RPG data structures and procedures backed by `BAMLRT` (`*SRVPGM`, signature `BAMLRT_V01`) and `BAMLINTO` (`*PGM`, an official RPG `DATA-INTO %PARSER`). Zero PASE, zero Node/Python/Rust sidecars at runtime—just native ILE RPG calling typed AI functions directly into `PACKED` decimals and bounded `DIM` arrays.
+This project brings two radically different eras of computing together. **BAML** represents AI-native software engineering—treating LLMs as typed functions with strict schemas rather than fragile prompt strings. Bringing it natively to **IBM i** shows that ultra-modern, AI-first development doesn't have to live in a disconnected cloud sidecar: it can run *inside* a classic transactional system with all of its unforgiving correctness guarantees—exact `PACKED` decimals, bounded structs, and EBCDIC safety.
 
----
+By compiling the runtime through **TIMI** (IBM i's Technology Independent Machine Interface) as a standard ILE `*SRVPGM` (`BAMLRT`) and an official RPG `DATA-INTO` parser (`BAMLINTO`), `ibm-i-baml` integrates at the platform's native layer. You get broad ecosystem compatibility across `**free` ILE RPG, Db2, and Data Queues—with zero PASE runtime required.
 
-## Why BAML on IBM i?
+## Where This Actually Pays Off
 
-1. **Unstructured ERP exception intake without silent financial corruption.** Freight-damage claims, vendor credit memos, and dock exception notes still arrive as chaotic emails, PDFs, and EDI free-text that stall Accounts Payable and Order Entry clerks for hours. `ibm-i-baml` turns those messages straight into validated RPG `DCL-DS` records (`PACKED(13:2)`, `INT`, `ENUM`, `DIM(N)` line items) ready for existing Db2 posting programs—while failing loud on ambiguous numbers (`"12,50"`), non-ISO amounts (`"1.5M"`), truncated completions, or `DIM`/`VARCHAR` overflow instead of corrupting the ledger.
-2. **Air-gapped ERP augmentation via Keyed `*DTAQ` sidecar (`BAMLREQ` / `BAMLRES`).** Production IBM i LPARs rarely have outbound internet egress, and rewriting core RPG order-to-cash jobs around a PASE microservice stack is a non-starter. With `Baml_DtaqTransport`, existing batch and interactive RPG jobs push UTF-8 requests onto a keyed Data Queue and block synchronously on a 16-byte correlation key while an off-box gateway calls Anthropic, OpenAI, or on-prem Ollama/vLLM and returns the payload—zero sockets opened from the LPAR.
+**Clearing the AP & Freight-Claim Exception Queue.** Every afternoon, messy emails, BOL notes, and vendor credit memos arrive in free text and stall Accounts Payable clerks. Instead of brittle regex or a separate Python microservice, an RPG program hands the raw text to a BAML function and gets back a populated `PACKED(13:2)` and `DIM(10)` data structure ready for Db2 posting. If the model outputs ambiguous currency (`"12,50"`), truncated text, or overflowing line counts, the parser fails loud with a clean, explicit error instead of corrupting the ledger.
 
----
+**AI Inside an Air-Gapped ERP.** Most production AS/400 LPARs are intentionally sealed off from the public internet, and rewriting core RPG order-to-cash jobs isn't on the table. Using IBM i's native Keyed Data Queues (`BAMLREQ` / `BAMLRES`), an existing batch or interactive RPG job makes a normal synchronous BAML call while an off-box gateway talks to Anthropic, OpenAI, or on-prem Ollama. Zero outbound sockets leave the LPAR, zero ERP rewrite—and on networked boxes, swapping one line switches straight to `QSYS2.HTTP_POST`.
 
-## From `.baml` to Native ILE RPG
+## What It Looks Like
 
-Define typed ERP schemas, bounds, and assertions in `.baml`:
+Define typed schemas, IBM i storage bounds, and assertions in `.baml`:
 
 ```baml
 class ClaimLine {
-  sku        string            @ibmi.varchar(32) @assert({{ this != "" }})
-  qty        int               @assert({{ this >= 1 }})
-  unit_price float             @ibmi.packed(11, 2)
-  select     DispositionAction
+  sku        string       @ibmi.varchar(32) @assert({{ this != "" }})
+  qty        int          @assert({{ this >= 1 }})
+  unit_price float        @ibmi.packed(11, 2)
 }
 
 class FreightClaim {
-  claim_id       int           @alias("id") @assert({{ this >= 1 }})
-  customer_code  string        @ibmi.varchar(16)
-  net_adjustment float         @alias("total_adjustment") @ibmi.packed(13, 2)
-  expedite       bool
-  priority       ClaimPriority
-  adjuster_notes string?       @ibmi.varchar(160)
-  lines          ClaimLine[]   @alias("line_items") @ibmi.dim(10)
+  claim_id       int          @alias("id") @assert({{ this >= 1 }})
+  net_adjustment float        @alias("total_adjustment") @ibmi.packed(13, 2)
+  lines          ClaimLine[]  @alias("line_items") @ibmi.dim(10)
 }
 
 function ExtractFreightClaim(order_no: int, raw_email: string) -> FreightClaim {
@@ -41,21 +35,15 @@ function ExtractFreightClaim(order_no: int, raw_email: string) -> FreightClaim {
 }
 ```
 
-Call the generated ILE RPG procedure directly—or invoke `BAMLINTO` standalone via `DATA-INTO`:
+Then call the generated ILE RPG procedure directly—or invoke `BAMLINTO` standalone via `DATA-INTO`:
 
 ```rpgle
 **free
 /include 'gen/erp_ai_h.rpgleinc'
-
 dcl-ds claim likeds(FreightClaim_t) inz;
-dcl-s  rc    int(10);
 
 ErpAi_SetTransport(%paddr(Baml_DtaqTransport)); // or Baml_Qsys2Http
-rc = ErpAi_ExtractFreightClaim(90451 : rawEmail : claim);
-
-if rc = BAML_OK;
-  // claim.net_adjustment -> PACKED(13:2), claim.lines(1..claim.num_lines).unit_price -> PACKED(11:2)
-else;
+if ErpAi_ExtractFreightClaim(90451 : rawEmail : claim) <> BAML_OK;
   Baml_LastErr(errPath : errMsg);
 endif;
 
@@ -64,83 +52,55 @@ data-into inv %data(messyText : 'case=any countprefix=num_')
               %parser('MYLIB/BAMLINTO' : ERP_AI_SCHEMA_VENDORINVOICE);
 ```
 
----
-
-## Architecture
+## How It Fits Together
 
 ```text
-  .baml schemas ──▶ baml_ibmi (Python, build-time only)
-                        │ emits bamlrt_h.rpgleinc, <prefix>_h.rpgleinc, <prefix>.rpgle
-                        ▼
-  ┌──────────────────────────────────────────────────────────┐
-  │ Native IBM i (TIMI / ILE)                                │
-  │  RPG ERP Job ──▶ <Prefix>_<Fn> ──▶ Transport hook ───────┼──▶ QSYS2.HTTP_POST (LAN / HTTPS)
-  │                       │                                  │    OR Keyed *DTAQ (BAMLREQ/BAMLRES)
-  │                       ▼                                  │       ──▶ bridge/dtaq_bridge.py
-  │  MYLIB/BAMLRT (*SRVPGM, ILE C SAP + prompt + unwrap)     │           (Anthropic | OpenAI | Ollama)
-  │  MYLIB/BAMLINTO (*PGM, QOAR/H(QRNDTAINTO) DATA-INTO)     │
-  └──────────────────────────────────────────────────────────┘
+.baml ──▶ baml_ibmi (build-time) ──▶ <prefix>.rpgle + *_h.rpgleinc
+                                          │
+RPG Job ──▶ <Prefix>_<Fn> ──▶ Transport ──┼──▶ QSYS2.HTTP_POST (HTTPS / LAN)
+                 ▼                        └──▶ *DTAQ ──▶ bridge/dtaq_bridge.py
+MYLIB/BAMLRT (*SRVPGM, TIMI ILE C) + MYLIB/BAMLINTO (*PGM, DATA-INTO)
 ```
 
-- **Schema-Aligned Parsing (SAP) in ILE C:** Strips prose/markdown fences, repairs relaxed JSON, resolves enum aliases, scores tagged union variants, coerces booleans/currency/accounting parentheses, and streams normalized UTF-8 events directly into RPG `DATA-INTO` callbacks.
-- **Fail-loud financial safety:** Enforces 3-digit comma thousands grouping, whitelisted ISO currency prefixes, half-away-from-zero `PACKED(p:s)` rounding, exact `INT64` range checks, and explicit `BAML_ERR_OVERFLOW` / `BAML_ERR_TRUNCATED` codes on buffer, `DIM(N)`, `VARCHAR(N)`, or `max_tokens`/`length` truncation.
-- **Transport isolation:** Provider envelope unwrapping (`baml_unwrap_provider_response`) runs only on the `<Prefix>_<Fn>` transport path—never inside standalone `DATA-INTO`—so user schemas containing `choices` or `response` are never hijacked.
-
----
-
-## Type Mapping
-
-| BAML Type / Attribute | Generated ILE RPG Type | Runtime Behavior |
-|---|---|---|
-| `string` / `@ibmi.varchar(N)` | `varchar(N) ccsid(*utf8)` | Default `256` in DS (`32000` on params); `BAML_ERR_TRUNCATED` if exceeded |
-| `int` / `@ibmi.int(3\|5\|10\|20)` | `int(10)` (or `3`, `5`, `20`) | Exact digit-string bounds check through `INT64_MIN..INT64_MAX` |
-| `decimal(P, S)` / `float` + `@ibmi.packed(P, S)` | `packed(P:S)` | Exact decimal parsing, accounting parens, half-up rounding, overflow check |
-| `float` | `float(8)` | Preserves scientific notation (`1.2e-10`, `1e30`) |
-| `bool` | `ind` | Coerces `true`/`false`/`"yes"`/`"no"`/`1`/`0` to `*on`/`*off` |
-| `T?` (optional) | `num_<f> int(10)` + `<f>` | `0` when omitted/`null`, `1` when present (`countprefix=num_`) |
-| `T[]` + `@ibmi.dim(N)` | `num_<f> int(10)` + `dim(N)` | Wraps singleton to 1 element; `BAML_ERR_OVERFLOW` if `> N` |
-| `A \| B` (union) | `kind varchar(32)` + per-variant `num_<a>` + `<a>` | Scores variants by matched fields or explicit discriminator |
-
----
+- **Build-time compiler (`baml_ibmi`):** Validates `.baml` against IBM i constraints and emits EBCDIC-invariant `**free` RPG data structures, schemas, and typed wrapper procedures.
+- **Native TIMI runtime (`BAMLRT *SRVPGM` + `BAMLINTO *PGM`):** An ILE C Schema-Aligned Parser that strips prose, repairs relaxed JSON, resolves enum/union aliases, enforces exact `PACKED` / `INT64` / `DIM` bounds, and streams UTF-8 directly into RPG `DATA-INTO` callbacks.
+- **Pluggable transports:** Switch between `Baml_Qsys2Http` (`QSYS2.HTTP_POST`) and `Baml_DtaqTransport` (Keyed `*DTAQ` via `bridge/dtaq_bridge.py`) without changing caller RPG; provider envelope unwrapping stays isolated from standalone `DATA-INTO`.
 
 ## Quick Start
 
-### 1. Validate, Generate & Test Locally (macOS / Linux)
+**1. Validate, generate, and test locally (macOS / Linux):**
 
 ```sh
-# Validate .baml against IBM i constraints and emit ILE RPG sources
 PYTHONPATH=. python3 -m baml_ibmi check examples/baml_src
 PYTHONPATH=. python3 -m baml_ibmi generate examples/baml_src -o ibmi_tests/gen --prefix erp_ai
-
-# Run C SAP/prompt runtime tests under ASan + UBSan and Python compiler tests
 cc -Wall -Wextra -Werror -funsigned-char -fsanitize=address,undefined -g -O1 \
   runtime/baml_sap.c runtime/baml_prompt.c runtime/test_local.c \
   -o /tmp/baml_test_local && /tmp/baml_test_local
 PYTHONPATH=. python3 -m unittest discover -s tests -v
 ```
 
-### 2. Build & Run on IBM i (7.5+)
-
-Compile `MYLIB/BAMLRT (*SRVPGM)` (via `CRTCMOD` + `runtime/bamlrt.bnd`), `MYLIB/BAMLINTO (*PGM)`, and the generated `<prefix>.rpgle` module—or run the automated end-to-end build and 48-assertion suite:
+**2. Build `BAMLRT`, `BAMLINTO`, and run the 48-assertion IBM i 7.5+ E2E suite:**
 
 ```sh
 python3 ibmi_tests/run_ibmi.py
 ```
 
-### 3. Wire a Live Transport
+**3. Wire a live transport (`QSYS2.HTTP_POST` or Keyed `*DTAQ`):**
 
-- **Networked IBM i (`QSYS2.HTTP_POST`):** Compile `runtime/baml_http_qsys2.sqlrpgle` (`CRTSQLRPGI OBJTYPE(*MODULE)`, bind with `BNDDIR('QC2LE')`), set `BAML_ANTHROPIC_API_KEY` or `BAML_OPENAI_API_KEY` (HTTPS enforced; no key sent to `ollama`), and register `ErpAi_SetTransport(%paddr(Baml_Qsys2Http))`.
-- **Air-gapped IBM i (Keyed `*DTAQ` Sidecar):** Create keyed Data Queues `MYLIB/BAMLREQ` and `MYLIB/BAMLRES`, compile `runtime/baml_transport_dtaq.sqlrpgle`, call `Baml_DtaqConfig('MYLIB' : 'BAMLREQ' : 'BAMLRES' : 90)` + `ErpAi_SetTransport(%paddr(Baml_DtaqTransport))`, and run the off-box gateway:
-  ```sh
-  python3 bridge/dtaq_bridge.py --backend anthropic   # or: openai | ollama
-  ```
+For **air-gapped IBM i**, create keyed Data Queues `MYLIB/BAMLREQ` and `MYLIB/BAMLRES`, compile `runtime/baml_transport_dtaq.sqlrpgle`, call `Baml_DtaqConfig('MYLIB' : 'BAMLREQ' : 'BAMLRES' : 90)` + `ErpAi_SetTransport(%paddr(Baml_DtaqTransport))`, and run the gateway. For **networked IBM i**, compile `runtime/baml_http_qsys2.sqlrpgle` (`CRTSQLRPGI OBJTYPE(*MODULE)`, `BNDDIR('QC2LE')`), set your API key, and register `ErpAi_SetTransport(%paddr(Baml_Qsys2Http))`.
 
----
+```sh
+# Off-box Keyed *DTAQ gateway (air-gapped LPAR):
+python3 bridge/dtaq_bridge.py --backend anthropic   # or: openai | ollama
+
+# Networked LPAR (QSYS2.HTTP_POST; HTTPS enforced, no key needed for ollama):
+export BAML_ANTHROPIC_API_KEY="sk-ant-..."          # or BAML_OPENAI_API_KEY
+```
 
 ## Known Limitations
 
-- **Strict BAML subset (rejected by `baml_ibmi check`):** No recursive class cycles, `map<K, V>`, media types (`image`/`pdf`/`audio`), nested/optional arrays (`T[][]`, `T?[]`, `T[]?`), top-level array or optional function returns, class/union prompt parameters, Jinja control flow or filters (`{% if %}`, `{{ x | upper }}`), `template_string`, non-fatal `@check` (`Checked<T>`), arbitrary `@assert` expressions, or providers outside `anthropic`, `openai`, and `ollama`.
-- **Payload size cap:** RPG transport request/response buffers are capped at `32,000` bytes UTF-8 (overflow fails explicitly rather than truncating).
+- **Strict BAML subset (`baml_ibmi check`):** No recursive class cycles, `map<K, V>`, media types (`image`/`pdf`/`audio`), nested/optional arrays (`T[][]`, `T?[]`, `T[]?`), top-level array or optional returns, class/union prompt parameters, Jinja control flow or filters (`{% if %}`, `{{ x | upper }}`), `template_string`, non-fatal `@check` (`Checked<T>`), arbitrary `@assert` expressions, or providers outside `anthropic`, `openai`, and `ollama`.
+- **Payload size cap:** RPG transport request and response buffers are capped at `32,000` bytes UTF-8 (overflow fails explicitly rather than truncating).
 - **Threading:** `BAMLRT` keeps activation-group-local state (last diagnostics and `iconv` descriptor cache) and is single-threaded per activation group unless serialized by the caller.
 - **EBCDIC CCSIDs:** Generated RPG is Western Latin EBCDIC-invariant (`37`, `273`, `285`, `500`, `1140`–`1148`), excluding non-invariant codepages such as Turkish (`1026`) and Katakana (`290`).
 - **Build-time toolchain:** Python 3.9+ is required to run `baml_ibmi` at compile time (zero Python runtime dependency on IBM i unless running the optional off-box `*DTAQ` bridge).
