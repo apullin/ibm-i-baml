@@ -92,17 +92,16 @@ def render_svg() -> str:
     ch = 14.5
     scr_w = int(80 * cw + 24)    # 616 px
     scr_h = int(23 * ch + 22)    # 355 px
-    card_pad = 16
-    card_hdr = 44
-    card_ftr = 76                # generous legend strip below CRT
+    card_pad = 14
+    card_hdr = 42
     card_w = scr_w + card_pad * 2
-    card_h = card_hdr + scr_h + card_ftr + card_pad
-    gap = 22
-    outer = 28
-    top_banner = 74
+    card_h = card_hdr + scr_h + card_pad
+    gap = 20
+    outer = 24
+    top_banner = 70
 
     total_w = outer * 2 + card_w * 2 + gap
-    total_h = top_banner + card_h * 2 + gap + outer + 28
+    total_h = top_banner + card_h * 2 + gap + outer + 24
 
     parts = [
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{total_w}" height="{total_h}" viewBox="0 0 {total_w} {total_h}">',
@@ -247,23 +246,6 @@ def render_svg() -> str:
                 f'<text x="{mx:.1f}" y="{my + 5.2:.1f}" text-anchor="middle" '
                 f'font-family="{ANNO_FONT}" font-size="15.5" font-weight="700" '
                 f'fill="#ffffff">{badge}</text>'
-            )
-
-        # Clean, larger legend strip below CRT with matching serif coral badges
-        ny_base = sy + scr_h + 26
-        for n_idx, (badge, note_text) in enumerate(panel["notes"]):
-            ny = ny_base + n_idx * 28
-            parts.append(
-                f'<circle cx="{sx + 11}" cy="{ny - 4.5}" r="10.5" fill="{ANNO_FILL}"/>'
-            )
-            parts.append(
-                f'<text x="{sx + 11}" y="{ny + 0.3:.1f}" text-anchor="middle" '
-                f'font-family="{ANNO_FONT}" font-size="13" font-weight="700" '
-                f'fill="#ffffff">{badge}</text>'
-            )
-            parts.append(
-                f'<text x="{sx + 29}" y="{ny:.1f}" font-family="IBM Plex Sans, Helvetica Neue, Arial, sans-serif" '
-                f'font-size="12.2" font-weight="500" fill="#1e2430">{html.escape(note_text)}</text>'
             )
 
     parts.append(

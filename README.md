@@ -4,7 +4,12 @@
 
 ![Live 5250 AP Document Copilot on IBM i 7.5](examples/5250_copilot/5250_copilot_4up.png)
 
-*Live 24×80 `tn5250` case study ([`examples/5250_copilot/`](examples/5250_copilot/)): an interactive RPG program (`APCOPILOT`) sends messy AP emails over Keyed Data Queues (`*DTAQ`) to a live LLM, parses tagged unions (`CreditMemo | VendorInvoice`) into exact `PACKED(13:2)` fields via `BAMLRT` + `DATA-INTO`, posts confirmed rows to Db2, and rejects ambiguous `"12,50"` numbers loudly.*
+*Live 24×80 `tn5250` case study ([`examples/5250_copilot/`](examples/5250_copilot/)):*
+
+- **1. Free-Text Intake (`A`, `B`):** Clerk pastes an unstructured vendor email into a standard 5250 screen (`A`) while Db2 `AP_DOCS` starts at 0 rows (`B`). Pressing `Enter` sends the note to Keyed `*DTAQ` (`BAMLREQ`) with zero outbound LPAR sockets.
+- **2. Live LLM → `CreditMemo` (`C`–`E`):** `BAMLRT` (`*SRVPGM`/TIMI) reads the reply on `BAMLRES` and resolves the `CreditMemo` union arm via RPG `DATA-INTO` (`C`), coercing `"$310.25"` into exact `PACKED(13:2)` (`D`) and setting `num_orig_invoice = 1` (`E`).
+- **3. Live LLM → `VendorInvoice` (`F`–`H`):** After `F6` posts the credit memo to Db2, a second messy email automatically resolves the `VendorInvoice` arm (`F`), landing `"$1,250.00"` in `PACKED(13:2)` (`G`) and capturing optional `PO-7741` (`H`) for review before posting.
+- **4. In-Situ Db2 Resolution + Fail-Loud Guard (`I`–`K`):** Both verified records now live in Db2 `AP_DOCS` (`J`, `Total Posted: 2`). Submitting an ambiguous European decimal `"12,50"` (`I`) is rejected loudly on-screen (`K`, `rc=10`)—never silently posted as `1250.00`.
 
 ## Why BAML on IBM i?
 
