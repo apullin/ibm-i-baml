@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Render the 4 captured live 5250 screens into a clean, bubble-annotated 4-up SVG & retina PNG."""
+"""Render the 4 captured live 5250 screens into a high-contrast, editorial-annotated 4-up SVG & retina PNG."""
 from __future__ import annotations
 
 import html
@@ -22,20 +22,24 @@ FG_MAP = {
     "magenta": "#ff7ccb",
 }
 
-# Each highlight: (badge_text, row_1based, row_span, col_start, col_end, color, bubble_side)
-# bubble_side: "right" | "left" | "top-right" | "bottom-right"
+# Distinct editorial annotation palette (warm coral-vermilion — NEVER appears in 5250 CRT text!)
+ANNO_FILL = "#ff5a1f"
+ANNO_STROKE = "#ff7849"
+ANNO_FONT = "Georgia, 'Times New Roman', serif"
+
+# Each highlight: (badge_text, row_1based, row_span, col_start, col_end, bubble_side, y_nudge)
 PANELS = [
     {
         "key": "p1_intake",
         "step": "1",
         "title": "Free-Text Intake on 5250",
         "highlights": [
-            ("A", 6, 3, 2, 78, "#43c9cf", "top-right"),
-            ("B", 11, 1, 55, 76, "#6ea8ff", "top-right"),
+            ("A", 6, 3, 2, 78, "top-right", 0),
+            ("B", 11, 1, 55, 76, "left", 0),
         ],
         "notes": [
-            ("A", "#43c9cf", "Clerk pastes an unstructured vendor email into a standard 5250 screen and presses Enter."),
-            ("B", "#6ea8ff", "Db2 AP_DOCS starts empty (0 rows); RPG pushes the text to Keyed *DTAQ (BAMLREQ) with zero outbound sockets."),
+            ("A", "Clerk pastes an unstructured vendor email into a standard 5250 screen and presses Enter."),
+            ("B", "Db2 AP_DOCS starts empty (0 rows); RPG sends text via Keyed *DTAQ (BAMLREQ) — zero sockets."),
         ],
     },
     {
@@ -43,13 +47,13 @@ PANELS = [
         "step": "2",
         "title": "Live LLM → CreditMemo Arm (3.71s)",
         "highlights": [
-            ("C", 4, 1, 29, 44, "#eef6f0", "right"),
-            ("D", 8, 1, 29, 49, "#f4d35e", "right"),
-            ("E", 9, 1, 29, 63, "#39d16f", "right"),
+            ("C", 4, 1, 29, 44, "right", 0),
+            ("D", 8, 1, 29, 49, "right", -8),
+            ("E", 9, 1, 29, 63, "right", 8),
         ],
         "notes": [
-            ("C", "#1d4fb8", "BAMLRT (*SRVPGM/TIMI) receives the LLM reply on BAMLRES and resolves CreditMemo via DATA-INTO."),
-            ("D", "#b07d00", "\"$310.25\" coerces to exact PACKED(13:2) (no float loss); (E) optional orig_invoice sets num_orig_invoice = 1."),
+            ("C", "BAMLRT (*SRVPGM/TIMI) receives the LLM reply on BAMLRES and resolves CreditMemo via DATA-INTO."),
+            ("D", "\"$310.25\" coerces to exact PACKED(13:2);  (E) optional orig_invoice sets num_orig_invoice = 1."),
         ],
     },
     {
@@ -57,13 +61,13 @@ PANELS = [
         "step": "3",
         "title": "Live LLM → VendorInvoice Arm (2.93s)",
         "highlights": [
-            ("F", 4, 1, 29, 47, "#eef6f0", "right"),
-            ("G", 8, 1, 29, 49, "#f4d35e", "right"),
-            ("H", 9, 1, 29, 57, "#39d16f", "right"),
+            ("F", 4, 1, 29, 47, "right", 0),
+            ("G", 8, 1, 29, 49, "right", -8),
+            ("H", 9, 1, 29, 57, "right", 8),
         ],
         "notes": [
-            ("F", "#1d4fb8", "After F6 posts the credit memo to Db2, a second messy email automatically resolves the VendorInvoice arm."),
-            ("G", "#b07d00", "\"$1,250.00\" lands in PACKED(13:2) and (H) captures optional PO-7741 for human confirmation before posting."),
+            ("F", "After F6 posts the credit memo to Db2, a second messy email resolves the VendorInvoice arm."),
+            ("G", "\"$1,250.00\" lands in PACKED(13:2);  (H) captures optional PO-7741 for review before posting."),
         ],
     },
     {
@@ -71,13 +75,13 @@ PANELS = [
         "step": "4",
         "title": "In-Situ Db2 Resolution + Fail-Loud Guard",
         "highlights": [
-            ("I", 6, 1, 2, 74, "#f4d35e", "bottom-right"),
-            ("J", 13, 2, 1, 78, "#39d16f", "bottom-right"),
-            ("K", 19, 1, 1, 64, "#ff5c5c", "right"),
+            ("I", 6, 1, 2, 74, "bottom-right", 0),
+            ("J", 13, 2, 1, 78, "bottom-right", 0),
+            ("K", 19, 1, 1, 64, "right", 0),
         ],
         "notes": [
-            ("J", "#0b6b3a", "Resolution happens in-situ: both verified records now live in Db2 AP_DOCS (Total Posted: 2)."),
-            ("I", "#c92a2a", "(I → K) Ambiguous decimal \"12,50\" is rejected loudly on-screen (rc=10) — never silently posted as 1250.00."),
+            ("J", "Resolution happens in-situ: both verified records now live in Db2 AP_DOCS (Total Posted: 2)."),
+            ("I", "(I → K) Ambiguous decimal \"12,50\" is rejected loudly on-screen (rc=10) — never posted as 1250.00."),
         ],
     },
 ]
@@ -89,8 +93,8 @@ def render_svg() -> str:
     scr_w = int(80 * cw + 24)    # 616 px
     scr_h = int(23 * ch + 22)    # 355 px
     card_pad = 16
-    card_hdr = 42
-    card_ftr = 68                # roomy caption strip below CRT
+    card_hdr = 44
+    card_ftr = 76                # generous legend strip below CRT
     card_w = scr_w + card_pad * 2
     card_h = card_hdr + scr_h + card_ftr + card_pad
     gap = 22
@@ -105,6 +109,9 @@ def render_svg() -> str:
         "<defs>",
         '  <filter id="shadow" x="-3%" y="-3%" width="106%" height="108%">',
         '    <feDropShadow dx="0" dy="3" stdDeviation="6" flood-color="#0f172a" flood-opacity="0.10"/>',
+        "  </filter>",
+        '  <filter id="pinshadow" x="-25%" y="-25%" width="150%" height="150%">',
+        '    <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#000000" flood-opacity="0.65"/>',
         "  </filter>",
         "</defs>",
         f'<rect width="{total_w}" height="{total_h}" fill="#f5f6f8"/>',
@@ -129,16 +136,16 @@ def render_svg() -> str:
             f'<rect x="{cx}" y="{cy}" width="{card_w}" height="{card_h}" rx="10" '
             f'fill="#ffffff" stroke="#d8dce3" stroke-width="1" filter="url(#shadow)"/>'
         )
-        # Step number badge + title
+        # Step badge + title
         step_fill = "#0b6b3a" if idx == 3 else "#1d4fb8"
-        parts.append(f'<circle cx="{cx + 28}" cy="{cy + 21}" r="11.5" fill="{step_fill}"/>')
+        parts.append(f'<circle cx="{cx + 28}" cy="{cy + 22}" r="12" fill="{step_fill}"/>')
         parts.append(
-            f'<text x="{cx + 28}" y="{cy + 25.5}" text-anchor="middle" '
-            f'font-family="IBM Plex Mono, Menlo, monospace" font-size="12" font-weight="700" fill="#ffffff">{panel["step"]}</text>'
+            f'<text x="{cx + 28}" y="{cy + 26.5}" text-anchor="middle" '
+            f'font-family="IBM Plex Mono, Menlo, monospace" font-size="12.5" font-weight="700" fill="#ffffff">{panel["step"]}</text>'
         )
         parts.append(
-            f'<text x="{cx + 48}" y="{cy + 26}" font-family="IBM Plex Sans, Helvetica Neue, Arial, sans-serif" '
-            f'font-size="15" font-weight="700" fill="#161a21">{html.escape(panel["title"])}</text>'
+            f'<text x="{cx + 49}" y="{cy + 27}" font-family="IBM Plex Sans, Helvetica Neue, Arial, sans-serif" '
+            f'font-size="15.5" font-weight="700" fill="#161a21">{html.escape(panel["title"])}</text>'
         )
 
         # CRT bezel & phosphor black screen
@@ -191,61 +198,72 @@ def render_svg() -> str:
                             f'font-size="11.8" font-weight="{fw}" fill="{color}">{html.escape(txt)}</text>'
                         )
 
-        # Minimal dashed highlight boxes + circled letter bubbles (no text clutter on CRT!)
-        for (badge, r1, rspan, c1, c2, col, side) in panel["highlights"]:
+        # High-contrast editorial callout boxes + large serif pin badges (visually distinct from CRT!)
+        r_bub = 12.5
+        for (badge, r1, rspan, c1, c2, side, ynudge) in panel["highlights"]:
             bx = sx + 10 + (c1 - 1) * cw
             by = sy + 6.5 + (r1 - 1) * ch
             bw = (c2 - c1 + 1) * cw + 4
             bh = rspan * ch - 0.5
             parts.append(
-                f'<rect x="{bx:.1f}" y="{by:.1f}" width="{bw:.1f}" height="{bh:.1f}" rx="3.5" '
-                f'fill="{col}" fill-opacity="0.09" stroke="{col}" stroke-width="1.35" stroke-dasharray="4 2"/>'
+                f'<rect x="{bx:.1f}" y="{by:.1f}" width="{bw:.1f}" height="{bh:.1f}" rx="4" '
+                f'fill="{ANNO_FILL}" fill-opacity="0.11" stroke="{ANNO_STROKE}" stroke-width="1.8"/>'
             )
-            # Position crisp circular callout bubble cleanly in adjacent blank CRT space
-            r_bub = 8.5
+
             if side == "right":
-                mx = bx + bw + 14
-                my = by + bh / 2
+                mx = bx + bw + 24
+                my = by + bh / 2 + ynudge
                 parts.append(
-                    f'<line x1="{bx + bw:.1f}" y1="{my:.1f}" x2="{mx - r_bub:.1f}" y2="{my:.1f}" '
-                    f'stroke="{col}" stroke-width="1.3"/>'
+                    f'<line x1="{bx + bw:.1f}" y1="{by + bh / 2:.1f}" x2="{mx - r_bub:.1f}" y2="{my:.1f}" '
+                    f'stroke="{ANNO_STROKE}" stroke-width="2"/>'
+                )
+            elif side == "left":
+                mx = bx - 22
+                my = by + bh / 2 + ynudge
+                parts.append(
+                    f'<line x1="{bx:.1f}" y1="{by + bh / 2:.1f}" x2="{mx + r_bub:.1f}" y2="{my:.1f}" '
+                    f'stroke="{ANNO_STROKE}" stroke-width="2"/>'
                 )
             elif side == "top-right":
-                mx = bx + bw - 10
-                my = by - 11
+                mx = bx + bw - 14
+                my = by - 16 + ynudge
                 parts.append(
                     f'<line x1="{mx:.1f}" y1="{by:.1f}" x2="{mx:.1f}" y2="{my + r_bub:.1f}" '
-                    f'stroke="{col}" stroke-width="1.3"/>'
+                    f'stroke="{ANNO_STROKE}" stroke-width="2"/>'
                 )
             else:  # bottom-right
-                mx = bx + bw - 10
-                my = by + bh + 11
+                mx = bx + bw - 14
+                my = by + bh + 16 + ynudge
                 parts.append(
                     f'<line x1="{mx:.1f}" y1="{by + bh:.1f}" x2="{mx:.1f}" y2="{my - r_bub:.1f}" '
-                    f'stroke="{col}" stroke-width="1.3"/>'
+                    f'stroke="{ANNO_STROKE}" stroke-width="2"/>'
                 )
 
-            bub_txt = "#0a0e0c" if col in ("#f4d35e", "#43c9cf", "#39d16f", "#eef6f0") else "#ffffff"
-            parts.append(f'<circle cx="{mx:.1f}" cy="{my:.1f}" r="{r_bub}" fill="{col}" stroke="#0a0e0c" stroke-width="1.5"/>')
             parts.append(
-                f'<text x="{mx:.1f}" y="{my + 3.8:.1f}" text-anchor="middle" '
-                f'font-family="IBM Plex Sans, Helvetica Neue, Arial, sans-serif" font-size="10.5" font-weight="800" '
-                f'fill="{bub_txt}">{badge}</text>'
+                f'<circle cx="{mx:.1f}" cy="{my:.1f}" r="{r_bub}" '
+                f'fill="{ANNO_FILL}" stroke="#ffffff" stroke-width="2.2" filter="url(#pinshadow)"/>'
+            )
+            parts.append(
+                f'<text x="{mx:.1f}" y="{my + 5.2:.1f}" text-anchor="middle" '
+                f'font-family="{ANNO_FONT}" font-size="15.5" font-weight="700" '
+                f'fill="#ffffff">{badge}</text>'
             )
 
-        # Clean legend / narrative strip below the CRT screen
-        ny_base = sy + scr_h + 22
-        for n_idx, (badge, n_col, note_text) in enumerate(panel["notes"]):
-            ny = ny_base + n_idx * 24
-            parts.append(f'<circle cx="{sx + 9}" cy="{ny - 3.5}" r="8" fill="{n_col}"/>')
+        # Clean, larger legend strip below CRT with matching serif coral badges
+        ny_base = sy + scr_h + 26
+        for n_idx, (badge, note_text) in enumerate(panel["notes"]):
+            ny = ny_base + n_idx * 28
             parts.append(
-                f'<text x="{sx + 9}" y="{ny:.1f}" text-anchor="middle" '
-                f'font-family="IBM Plex Sans, Helvetica Neue, Arial, sans-serif" font-size="10" font-weight="700" '
+                f'<circle cx="{sx + 11}" cy="{ny - 4.5}" r="10.5" fill="{ANNO_FILL}"/>'
+            )
+            parts.append(
+                f'<text x="{sx + 11}" y="{ny + 0.3:.1f}" text-anchor="middle" '
+                f'font-family="{ANNO_FONT}" font-size="13" font-weight="700" '
                 f'fill="#ffffff">{badge}</text>'
             )
             parts.append(
-                f'<text x="{sx + 24}" y="{ny:.1f}" font-family="IBM Plex Sans, Helvetica Neue, Arial, sans-serif" '
-                f'font-size="11.3" fill="#2b3240">{html.escape(note_text)}</text>'
+                f'<text x="{sx + 29}" y="{ny:.1f}" font-family="IBM Plex Sans, Helvetica Neue, Arial, sans-serif" '
+                f'font-size="12.2" font-weight="500" fill="#1e2430">{html.escape(note_text)}</text>'
             )
 
     parts.append(
