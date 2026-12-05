@@ -1,0 +1,89 @@
+      *----------------------------------------------------------------
+      * APCOPDSP - 5250 Interactive AP Document Copilot (BAML on IBM i)
+      *----------------------------------------------------------------
+     A                                      DSPSIZ(24 80 *DS3)
+     A                                      CA03(03 'Exit')
+     A                                      CA05(05 'Credit Sample')
+     A                                      CA06(06 'Post to Db2')
+     A                                      CA07(07 'Invoice Sample')
+     A                                      CA08(08 'Bad Data Sample')
+     A                                      CA12(12 'Cancel')
+      *----------------------------------------------------------------
+      * Screen 1: Free-text intake + live Db2 posted history
+      *----------------------------------------------------------------
+     A          R INPUTREC
+     A                                  1  2'APCOPILOT' COLOR(BLU)
+     A                                  1 21'IBM i BAML - 5250 AP Document Copi-
+     A                                      lot'
+     A                                      DSPATR(HI) COLOR(WHT)
+     A                                  1 71DATE EDTCDE(Y) COLOR(BLU)
+     A                                  2  2'Runtime: BAMLRT (*SRVPGM/TIMI) -> -
+     A                                      Keyed *DTAQ -> Live LLM'
+     A                                      COLOR(TRQ)
+     A                                  2 71SYSNAME COLOR(BLU)
+     A                                  4  2'Paste unstructured AP email / vend-
+     A                                      or note and press Enter:'
+     A                                      DSPATR(HI)
+     A            INL1          76A  B  6  3CHECK(LC) DSPATR(UL) COLOR(WHT)
+     A            INL2          76A  B  7  3CHECK(LC) DSPATR(UL) COLOR(WHT)
+     A            INL3          76A  B  8  3CHECK(LC) DSPATR(UL) COLOR(WHT)
+     A            INL4          76A  B  9  3CHECK(LC) DSPATR(UL) COLOR(WHT)
+     A                                 11  2'Recent Db2 Rows (AP_DOCS)'
+     A                                      DSPATR(HI) COLOR(BLU)
+     A                                 11 56'Total Posted:' COLOR(BLU)
+     A            POSTCNT        5Y 0O 11 70EDTCDE(3) COLOR(WHT)
+     A                                 12  2'ID   Kind          Doc No         -
+     A                                      Ref/Vendor         Amount  Summary'
+     A                                      DSPATR(UL) COLOR(BLU)
+     A            HIST1         76A  O 13  2COLOR(GRN)
+     A            HIST2         76A  O 14  2COLOR(GRN)
+     A            HIST3         76A  O 15  2COLOR(GRN)
+     A            HIST4         76A  O 16  2COLOR(GRN)
+     A            HIST5         76A  O 17  2COLOR(GRN)
+     A  40        ERRMSG        76A  O 19  2COLOR(RED) DSPATR(HI)
+     A  41        OKMSG         76A  O 20  2COLOR(GRN) DSPATR(HI)
+     A                                 22  2'Enter=Parse w/BAML  F5=Credit  F7=-
+     A                                      Invoice  F8=Bad(12,50)  F3=Exit'
+     A                                      COLOR(BLU)
+      *----------------------------------------------------------------
+      * Screen 2: BAML Tagged-Union Extraction Review & Db2 Confirm
+      *----------------------------------------------------------------
+     A          R CONFREC
+     A                                  1  2'APCOPILOT' COLOR(BLU)
+     A                                  1 20'BAML Extraction Review - Confirm D-
+     A                                      b2 Post'
+     A                                      DSPATR(HI) COLOR(WHT)
+     A                                  1 71DATE EDTCDE(Y) COLOR(BLU)
+     A                                  2  2'Parsed via BAMLRT SAP -> RPG DATA--
+     A                                      INTO (countprefix=num_)'
+     A                                      COLOR(TRQ)
+     A                                  2 71SYSNAME COLOR(BLU)
+     A                                  4  2'Tagged Union Variant  . . :'
+     A                                      COLOR(BLU)
+     A            CKIND         20A  O  4 31DSPATR(HI) COLOR(WHT)
+     A                                  6  2'Document Number . . . . . :'
+     A                                      COLOR(BLU)
+     A            CDOCNO        24A  O  6 31COLOR(TRQ)
+     A                                  7  2'Vendor ID / Orig Invoice  :'
+     A                                      COLOR(BLU)
+     A            CPARTY        24A  O  7 31COLOR(TRQ)
+     A                                  8  2'Amount (PACKED 13:2)  . . :'
+     A                                      COLOR(BLU)
+     A            CAMT          13Y 2O  8 31EDTCDE(J) DSPATR(HI) COLOR(YLW)
+     A                                  9  2'Optional Field Present  . :'
+     A                                      COLOR(BLU)
+     A            COPTFLG       30A  O  9 31COLOR(GRN)
+     A                                 11  2'Summary / Reason (UTF-8)  :'
+     A                                      COLOR(BLU)
+     A            CSUM1         60A  O 12  5COLOR(WHT)
+     A            CSUM2         60A  O 13  5COLOR(WHT)
+     A                                 15  2'Original Free-Text Input  :'
+     A                                      COLOR(BLU)
+     A            CSRC1         74A  O 16  4COLOR(GRN)
+     A            CSRC2         74A  O 17  4COLOR(GRN)
+     A                                 19  2'Review exact PACKED(13:2) amount a-
+     A                                      bove before posting to Db2.'
+     A                                      COLOR(YLW)
+     A                                 22  2'F6=Post to Db2 (AP_DOCS)     F12=C-
+     A                                      ancel / Edit     F3=Exit'
+     A                                      COLOR(BLU)

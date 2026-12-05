@@ -2,6 +2,10 @@
 
 **Native [BAML](https://github.com/BoundaryML/baml) compiler and TIMI / ILE C Schema-Aligned Parser runtime for IBM i 7.5+.**
 
+![Live 5250 AP Document Copilot on IBM i 7.5](examples/5250_copilot/5250_copilot_4up.png)
+
+*Live 24×80 `tn5250` case study ([`examples/5250_copilot/`](examples/5250_copilot/)): an interactive RPG program (`APCOPILOT`) sends messy AP emails over Keyed Data Queues (`*DTAQ`) to a live LLM, parses tagged unions (`CreditMemo | VendorInvoice`) into exact `PACKED(13:2)` fields via `BAMLRT` + `DATA-INTO`, posts confirmed rows to Db2, and rejects ambiguous `"12,50"` numbers loudly.*
+
 ## Why BAML on IBM i?
 
 - **New meets old:** Brings AI-native software engineering (typed LLM functions with strict schemas) natively onto a classic transactional system—keeping IBM i’s unforgiving correctness guarantees (`PACKED` decimals, bounded structs, EBCDIC safety).
