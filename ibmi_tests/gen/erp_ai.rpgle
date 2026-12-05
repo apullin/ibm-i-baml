@@ -1,0 +1,290 @@
+**free
+ctl-opt nomain option(*srcstmt);
+
+/include 'erp_ai_h.rpgleinc'
+
+dcl-s g_bamlTransport pointer(*proc) inz(*null);
+
+dcl-pr Baml_InvokeTransport int(10) extproc(g_bamlTransport);
+  dcl-parm url varchar(512) ccsid(*utf8) const;
+  dcl-parm provider varchar(256) ccsid(*utf8) const;
+  dcl-parm reqBody varchar(32000) ccsid(*utf8) const;
+  dcl-parm outResp varchar(32000) ccsid(*utf8);
+end-pr;
+
+dcl-proc Baml_BoolToStr;
+  dcl-pi *n varchar(8) ccsid(*utf8);
+    dcl-parm flag ind const;
+  end-pi;
+  if flag;
+    return 'true';
+  endif;
+  return 'false';
+end-proc;
+
+dcl-proc ErpAi_SetTransport export;
+  dcl-pi *n;
+    dcl-parm fnPtr pointer(*proc) value;
+  end-pi;
+  g_bamlTransport = fnPtr;
+end-proc;
+
+dcl-proc ErpAi_TriageApDoc_Prompt export;
+  dcl-pi *n int(10);
+    dcl-parm doc_text varchar(32000) ccsid(*utf8) const;
+    dcl-parm baml_outPrompt varchar(32000) ccsid(*utf8);
+  end-pi;
+  dcl-c TMPL_TRIAGEAPDOC
+    'Determine whether this accounts-payable document is a VendorInvo+
+    ice or CreditMemo<<nl>>and extract its fields:<<nl>><<var:doc_te+
+    xt>><<nl>><<nl>><<fmt>>';
+  dcl-s baml_l_names varchar(256) dim(1) ccsid(*utf8) inz;
+  dcl-s baml_l_vals varchar(32000) dim(1) ccsid(*utf8) inz;
+  baml_l_names(1) = 'doc_text';
+  baml_l_vals(1) = doc_text;
+  return Baml_Render(TMPL_TRIAGEAPDOC : ERP_AI_FN_SCHEMA_TRIAGEAPDOC : 1 : %addr(baml_l_names) : %addr(baml_l_vals) : baml_outPrompt);
+end-proc;
+
+dcl-proc ErpAi_TriageApDoc_HttpReq export;
+  dcl-pi *n int(10);
+    dcl-parm doc_text varchar(32000) ccsid(*utf8) const;
+    dcl-parm baml_outReqJson varchar(32000) ccsid(*utf8);
+  end-pi;
+  dcl-s baml_l_prompt varchar(32000) ccsid(*utf8) inz;
+  dcl-s baml_l_model varchar(256) ccsid(*utf8) inz;
+  dcl-s baml_l_rc int(10) inz(0);
+  baml_l_rc = ErpAi_TriageApDoc_Prompt(doc_text : baml_l_prompt);
+  if baml_l_rc <> BAML_OK;
+    clear baml_outReqJson;
+    return baml_l_rc;
+  endif;
+  baml_l_model = 'qwen2.5:14b';
+  return Baml_HttpReq('ollama' : baml_l_model : baml_l_prompt : 1024 : baml_outReqJson);
+end-proc;
+
+dcl-proc ErpAi_TriageApDoc_Parse export;
+  dcl-pi *n int(10);
+    dcl-parm baml_rawText varchar(32000) ccsid(*utf8) const;
+    dcl-parm baml_outResult likeds(ApDocument_t);
+  end-pi;
+  dcl-s baml_l_schema varchar(32000) ccsid(*utf8);
+  dcl-s baml_l_path varchar(256) ccsid(*utf8) inz;
+  dcl-s baml_l_msg varchar(256) ccsid(*utf8) inz;
+  dcl-s baml_l_rc int(10) inz(0);
+  clear baml_outResult;
+  baml_l_schema = ERP_AI_FN_SCHEMA_TRIAGEAPDOC;
+  monitor;
+    data-into baml_outResult %data(baml_rawText : 'case=any countprefix=num_') %parser(%paddr(Baml_Dtainto) : baml_l_schema);
+  on-error;
+    baml_l_rc = Baml_LastErr(baml_l_path : baml_l_msg);
+    if baml_l_rc <> 0;
+      return baml_l_rc;
+    endif;
+    return BAML_ERR_PARSE;
+  endmon;
+  return BAML_OK;
+end-proc;
+
+dcl-proc ErpAi_TriageApDoc export;
+  dcl-pi *n int(10);
+    dcl-parm doc_text varchar(32000) ccsid(*utf8) const;
+    dcl-parm baml_outResult likeds(ApDocument_t);
+  end-pi;
+  dcl-s baml_l_req varchar(32000) ccsid(*utf8) inz;
+  dcl-s baml_l_http varchar(32000) ccsid(*utf8) inz;
+  dcl-s baml_l_text varchar(32000) ccsid(*utf8) inz;
+  dcl-s baml_l_url varchar(512) ccsid(*utf8) inz;
+  dcl-s baml_l_rc int(10) inz(0);
+  if g_bamlTransport = *null;
+    return BAML_ERR_TRANSPORT;
+  endif;
+  baml_l_rc = ErpAi_TriageApDoc_HttpReq(doc_text : baml_l_req);
+  if baml_l_rc <> BAML_OK;
+    return baml_l_rc;
+  endif;
+  baml_l_url = 'http://10.0.0.50:11434/api/generate';
+  baml_l_rc = Baml_InvokeTransport(baml_l_url : 'ollama' : baml_l_req : baml_l_http);
+  if baml_l_rc <> 0;
+    return BAML_ERR_TRANSPORT;
+  endif;
+  baml_l_rc = Baml_Unwrap('ollama' : baml_l_http : baml_l_text);
+  if baml_l_rc <> BAML_OK;
+    return baml_l_rc;
+  endif;
+  return ErpAi_TriageApDoc_Parse(baml_l_text : baml_outResult);
+end-proc;
+
+dcl-proc ErpAi_ExtractFreightClaim_Prompt export;
+  dcl-pi *n int(10);
+    dcl-parm order_no int(10) const;
+    dcl-parm raw_email varchar(32000) ccsid(*utf8) const;
+    dcl-parm baml_outPrompt varchar(32000) ccsid(*utf8);
+  end-pi;
+  dcl-c TMPL_EXTRACTFREIGHTCLAIM
+    'Extract the freight damage claim for ERP Order <<x23>><<var:orde+
+    r_no>> (<<x24>>USD).<<nl>>Customer message:<<nl>><<var:raw_email+
+    >><<nl>><<nl>><<fmt>>';
+  dcl-s baml_l_names varchar(256) dim(2) ccsid(*utf8) inz;
+  dcl-s baml_l_vals varchar(32000) dim(2) ccsid(*utf8) inz;
+  baml_l_names(1) = 'order_no';
+  baml_l_vals(1) = %char(order_no);
+  baml_l_names(2) = 'raw_email';
+  baml_l_vals(2) = raw_email;
+  return Baml_Render(TMPL_EXTRACTFREIGHTCLAIM : ERP_AI_FN_SCHEMA_EXTRACTFREIGHTCLAIM : 2 : %addr(baml_l_names) : %addr(baml_l_vals) : baml_outPrompt);
+end-proc;
+
+dcl-proc ErpAi_ExtractFreightClaim_HttpReq export;
+  dcl-pi *n int(10);
+    dcl-parm order_no int(10) const;
+    dcl-parm raw_email varchar(32000) ccsid(*utf8) const;
+    dcl-parm baml_outReqJson varchar(32000) ccsid(*utf8);
+  end-pi;
+  dcl-s baml_l_prompt varchar(32000) ccsid(*utf8) inz;
+  dcl-s baml_l_model varchar(256) ccsid(*utf8) inz;
+  dcl-s baml_l_rc int(10) inz(0);
+  baml_l_rc = ErpAi_ExtractFreightClaim_Prompt(order_no : raw_email : baml_l_prompt);
+  if baml_l_rc <> BAML_OK;
+    clear baml_outReqJson;
+    return baml_l_rc;
+  endif;
+  baml_l_model = 'claude-sonnet-4-20250514';
+  return Baml_HttpReq('anthropic' : baml_l_model : baml_l_prompt : 1024 : baml_outReqJson);
+end-proc;
+
+dcl-proc ErpAi_ExtractFreightClaim_Parse export;
+  dcl-pi *n int(10);
+    dcl-parm baml_rawText varchar(32000) ccsid(*utf8) const;
+    dcl-parm baml_outResult likeds(FreightClaim_t);
+  end-pi;
+  dcl-s baml_l_schema varchar(32000) ccsid(*utf8);
+  dcl-s baml_l_path varchar(256) ccsid(*utf8) inz;
+  dcl-s baml_l_msg varchar(256) ccsid(*utf8) inz;
+  dcl-s baml_l_rc int(10) inz(0);
+  clear baml_outResult;
+  baml_l_schema = ERP_AI_FN_SCHEMA_EXTRACTFREIGHTCLAIM;
+  monitor;
+    data-into baml_outResult %data(baml_rawText : 'case=any countprefix=num_') %parser(%paddr(Baml_Dtainto) : baml_l_schema);
+  on-error;
+    baml_l_rc = Baml_LastErr(baml_l_path : baml_l_msg);
+    if baml_l_rc <> 0;
+      return baml_l_rc;
+    endif;
+    return BAML_ERR_PARSE;
+  endmon;
+  return BAML_OK;
+end-proc;
+
+dcl-proc ErpAi_ExtractFreightClaim export;
+  dcl-pi *n int(10);
+    dcl-parm order_no int(10) const;
+    dcl-parm raw_email varchar(32000) ccsid(*utf8) const;
+    dcl-parm baml_outResult likeds(FreightClaim_t);
+  end-pi;
+  dcl-s baml_l_req varchar(32000) ccsid(*utf8) inz;
+  dcl-s baml_l_http varchar(32000) ccsid(*utf8) inz;
+  dcl-s baml_l_text varchar(32000) ccsid(*utf8) inz;
+  dcl-s baml_l_url varchar(512) ccsid(*utf8) inz;
+  dcl-s baml_l_rc int(10) inz(0);
+  if g_bamlTransport = *null;
+    return BAML_ERR_TRANSPORT;
+  endif;
+  baml_l_rc = ErpAi_ExtractFreightClaim_HttpReq(order_no : raw_email : baml_l_req);
+  if baml_l_rc <> BAML_OK;
+    return baml_l_rc;
+  endif;
+  baml_l_url = 'https://api.anthropic.com/v1/messages';
+  baml_l_rc = Baml_InvokeTransport(baml_l_url : 'anthropic' : baml_l_req : baml_l_http);
+  if baml_l_rc <> 0;
+    return BAML_ERR_TRANSPORT;
+  endif;
+  baml_l_rc = Baml_Unwrap('anthropic' : baml_l_http : baml_l_text);
+  if baml_l_rc <> BAML_OK;
+    return baml_l_rc;
+  endif;
+  return ErpAi_ExtractFreightClaim_Parse(baml_l_text : baml_outResult);
+end-proc;
+
+dcl-proc ErpAi_ClassifyPriority_Prompt export;
+  dcl-pi *n int(10);
+    dcl-parm note varchar(32000) ccsid(*utf8) const;
+    dcl-parm baml_outPrompt varchar(32000) ccsid(*utf8);
+  end-pi;
+  dcl-c TMPL_CLASSIFYPRIORITY
+    'Classify urgency of this warehouse operator note:<<nl>><<var:not+
+    e>><<nl>><<nl>><<fmt>>';
+  dcl-s baml_l_names varchar(256) dim(1) ccsid(*utf8) inz;
+  dcl-s baml_l_vals varchar(32000) dim(1) ccsid(*utf8) inz;
+  baml_l_names(1) = 'note';
+  baml_l_vals(1) = note;
+  return Baml_Render(TMPL_CLASSIFYPRIORITY : ERP_AI_FN_SCHEMA_CLASSIFYPRIORITY : 1 : %addr(baml_l_names) : %addr(baml_l_vals) : baml_outPrompt);
+end-proc;
+
+dcl-proc ErpAi_ClassifyPriority_HttpReq export;
+  dcl-pi *n int(10);
+    dcl-parm note varchar(32000) ccsid(*utf8) const;
+    dcl-parm baml_outReqJson varchar(32000) ccsid(*utf8);
+  end-pi;
+  dcl-s baml_l_prompt varchar(32000) ccsid(*utf8) inz;
+  dcl-s baml_l_model varchar(256) ccsid(*utf8) inz;
+  dcl-s baml_l_rc int(10) inz(0);
+  baml_l_rc = ErpAi_ClassifyPriority_Prompt(note : baml_l_prompt);
+  if baml_l_rc <> BAML_OK;
+    clear baml_outReqJson;
+    return baml_l_rc;
+  endif;
+  baml_l_model = 'claude-sonnet-4-20250514';
+  return Baml_HttpReq('anthropic' : baml_l_model : baml_l_prompt : 1024 : baml_outReqJson);
+end-proc;
+
+dcl-proc ErpAi_ClassifyPriority_Parse export;
+  dcl-pi *n int(10);
+    dcl-parm baml_rawText varchar(32000) ccsid(*utf8) const;
+    dcl-parm baml_outResult varchar(16) ccsid(*utf8);
+  end-pi;
+  dcl-s baml_l_schema varchar(32000) ccsid(*utf8);
+  dcl-s baml_l_path varchar(256) ccsid(*utf8) inz;
+  dcl-s baml_l_msg varchar(256) ccsid(*utf8) inz;
+  dcl-s baml_l_rc int(10) inz(0);
+  clear baml_outResult;
+  baml_l_schema = ERP_AI_FN_SCHEMA_CLASSIFYPRIORITY;
+  monitor;
+    data-into baml_outResult %data(baml_rawText : 'case=any') %parser(%paddr(Baml_Dtainto) : baml_l_schema);
+  on-error;
+    baml_l_rc = Baml_LastErr(baml_l_path : baml_l_msg);
+    if baml_l_rc <> 0;
+      return baml_l_rc;
+    endif;
+    return BAML_ERR_PARSE;
+  endmon;
+  return BAML_OK;
+end-proc;
+
+dcl-proc ErpAi_ClassifyPriority export;
+  dcl-pi *n int(10);
+    dcl-parm note varchar(32000) ccsid(*utf8) const;
+    dcl-parm baml_outResult varchar(16) ccsid(*utf8);
+  end-pi;
+  dcl-s baml_l_req varchar(32000) ccsid(*utf8) inz;
+  dcl-s baml_l_http varchar(32000) ccsid(*utf8) inz;
+  dcl-s baml_l_text varchar(32000) ccsid(*utf8) inz;
+  dcl-s baml_l_url varchar(512) ccsid(*utf8) inz;
+  dcl-s baml_l_rc int(10) inz(0);
+  if g_bamlTransport = *null;
+    return BAML_ERR_TRANSPORT;
+  endif;
+  baml_l_rc = ErpAi_ClassifyPriority_HttpReq(note : baml_l_req);
+  if baml_l_rc <> BAML_OK;
+    return baml_l_rc;
+  endif;
+  baml_l_url = 'https://api.anthropic.com/v1/messages';
+  baml_l_rc = Baml_InvokeTransport(baml_l_url : 'anthropic' : baml_l_req : baml_l_http);
+  if baml_l_rc <> 0;
+    return BAML_ERR_TRANSPORT;
+  endif;
+  baml_l_rc = Baml_Unwrap('anthropic' : baml_l_http : baml_l_text);
+  if baml_l_rc <> BAML_OK;
+    return baml_l_rc;
+  endif;
+  return ErpAi_ClassifyPriority_Parse(baml_l_text : baml_outResult);
+end-proc;
+
