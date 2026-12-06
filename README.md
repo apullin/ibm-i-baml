@@ -1,8 +1,8 @@
 # ibm-i-baml
 
-**Native [BAML](https://github.com/BoundaryML/baml) compiler and TIMI / ILE C runtime for IBM i 7.5+.**
+**Use AI to read messy, free-form messages and parse them cleanly into native ILE RPG data structures—`PACKED` decimals, `DIM` arrays, `DATA-INTO`, zero PASE.**
 
-This project combines two very different eras of computing: **BAML** (an AI-native language for turning messy LLM text into strictly typed data) compiled natively onto **IBM i** through **TIMI** and **`**free` ILE RPG**, bringing modern AI workflows directly inside a classic transactional system with all of its strict correctness guarantees.
+Most IBM i teams already rely on `XML-INTO`, `DATA-INTO`, and EDI translators for structured payloads—until an email, freight claim, or vendor note arrives as messy human text. `ibm-i-baml` brings **[BAML](https://github.com/BoundaryML/baml)** (a typed prompt and schema language for LLMs) directly onto IBM i 7.5+ as a **Native ILE C & RPGLE** stack (`*SRVPGM` + `DATA-INTO` parser), combining modern AI-first workflows with IBM i’s strict transactional correctness guarantees.
 
 A [toy 5250 example for operator assistance](#example-5250-ap-document-copilot) is provided below.
 
@@ -10,16 +10,16 @@ A [toy 5250 example for operator assistance](#example-5250-ap-document-copilot) 
 
 ## What Is BAML, and Why Does It Exist?
 
-- **The problem with raw LLM calls:** LLMs output probabilistic text—wrapping JSON in Markdown fences, adding explanations, formatting numbers as `"($1,485.65)"`, or dropping commas. Standard JSON parsers crash on this, and fragile prompt-hacking breaks in production.
-- **How BAML solves it:** Instead of hand-gluing prompt strings and regexes, you define **typed schemas and prompt functions** in `.baml` files (much like Protobuf or OpenAPI for LLMs).
+- **The problem with raw LLM calls:** LLMs output probabilistic text—wrapping JSON in Markdown fences, adding commentary, formatting numbers as `"($1,485.65)"`, or dropping commas. Standard JSON parsers crash on this, and brittle prompt-hacking breaks in production.
+- **How BAML solves it:** Instead of hand-gluing prompt strings and regexes, you define **typed schemas and prompt functions** in `.baml` files (like Protobuf or OpenAPI for LLMs).
 - **Schema-Aligned Parsing (SAP):** At runtime, BAML renders schema instructions directly into the prompt (`{{ ctx.output_format }}`), then runs a repairing parser against the LLM’s response—coercing aliases, unions, and messy syntax into guaranteed host types before your application ever sees the data.
 
 ## What `ibm-i-baml` Brings to IBM i
 
-IBM i systems run mission-critical ERP logic in **ILE RPG** and **Db2**, where memory layouts are rigid (`PACKED(13:2)`, `INT`, `DIM(N)`), character sets are EBCDIC, and production LPARs rarely allow outbound internet access. `ibm-i-baml` brings BAML natively to that world—above **TIMI**, with zero PASE runtime required:
+IBM i systems run mission-critical ERP logic in **ILE RPG** and **Db2**, where memory layouts are rigid (`PACKED(13:2)`, `INT`, `DIM(N)`), character sets are EBCDIC, and production LPARs rarely allow outbound internet access. `ibm-i-baml` delivers BAML as **Native ILE (`*SRVPGM` + `DATA-INTO`, zero PASE)**:
 
 - **Typed LLM functions straight from `**free` RPG:** Call an LLM like any other ILE procedure (`rc = ErpAi_ExtractFreightClaim(orderNo : rawEmail : claim)`).
-- **Native `DATA-INTO` integration (`BAMLRT` `*SRVPGM` + `BAMLINTO` `*PGM`):** Compiles the Schema-Aligned Parser through TIMI into an official IBM i `DATA-INTO %PARSER` (`QOAR/H(QRNDTAINTO)`) that populates `DCL-DS` records, `PACKED` decimals, `IND` flags, `DIM(N)` arrays, optional `num_*` indicators, and tagged unions (`A | B`).
+- **Native `DATA-INTO` integration (`BAMLRT` `*SRVPGM` + `BAMLINTO` `*PGM`):** Compiles the Schema-Aligned Parser into an official IBM i `DATA-INTO %PARSER` (`QOAR/H(QRNDTAINTO)`) that populates `DCL-DS` records, `PACKED` decimals, `IND` flags, `DIM(N)` arrays, optional `num_*` indicators, and tagged unions (`A | B`).
 - **Fail-loud financial correctness:** Enforces exact half-away-from-zero `PACKED(p:s)` rounding, exact `INT64` bounds, strict 3-digit comma grouping (rejecting ambiguous `"12,50"` instead of silently posting `1250.00`), and explicit errors on `max_tokens`, `DIM`, or `VARCHAR` overflow.
 - **Air-gapped & networked transports:** Works out of the box over **Keyed Data Queues (`*DTAQ`)** for firewalled ERP LPARs with zero outbound sockets—or over native **`QSYS2.HTTP_POST`** on networked boxes, without changing caller RPG.
 
@@ -76,11 +76,11 @@ data-into inv %data(messyText : 'case=any countprefix=num_')
                                           │
 RPG Job ──▶ <Prefix>_<Fn> ──▶ Transport ──┼──▶ QSYS2.HTTP_POST (HTTPS / LAN)
                  ▼                        └──▶ *DTAQ ──▶ bridge/dtaq_bridge.py
-MYLIB/BAMLRT (*SRVPGM, TIMI ILE C) + MYLIB/BAMLINTO (*PGM, DATA-INTO)
+MYLIB/BAMLRT (*SRVPGM, Native ILE C) + MYLIB/BAMLINTO (*PGM, DATA-INTO)
 ```
 
 - **`baml_ibmi` (build-time compiler):** Checks `.baml` against IBM i limits (cycles, 16 MB DS cap, integer widths) and emits EBCDIC-invariant `**free` RPG headers, schemas, and typed wrapper procedures.
-- **`BAMLRT` (`*SRVPGM`) & `BAMLINTO` (`*PGM`):** Native TIMI ILE C runtime that renders prompts (injecting RPG `VARCHAR` / `DIM` limits into `ctx.output_format`), unwraps provider responses, repairs/validates messy JSON, and streams UTF-8 directly into RPG `DATA-INTO`.
+- **`BAMLRT` (`*SRVPGM`) & `BAMLINTO` (`*PGM`):** Native ILE C runtime that renders prompts (injecting RPG `VARCHAR` / `DIM` limits into `ctx.output_format`), unwraps provider responses, repairs/validates messy JSON, and streams UTF-8 directly into RPG `DATA-INTO`.
 - **Pluggable transports:** Swap `Baml_Qsys2Http` (`QSYS2.HTTP_POST`) and `Baml_DtaqTransport` (Keyed `*DTAQ` + `bridge/dtaq_bridge.py`) without touching caller RPG.
 
 ## Example: 5250 AP Document Copilot
@@ -90,7 +90,7 @@ MYLIB/BAMLRT (*SRVPGM, TIMI ILE C) + MYLIB/BAMLINTO (*PGM, DATA-INTO)
 *Live 24×80 `tn5250` case study ([`examples/5250_copilot/`](examples/5250_copilot/)):*
 
 - **1. Free-Text Intake (`A`, `B`):** Clerk pastes an unstructured vendor email into a standard 5250 screen (`A`) while Db2 `AP_DOCS` starts at 0 rows (`B`). Pressing `Enter` sends the note to Keyed `*DTAQ` (`BAMLREQ`) with zero outbound LPAR sockets.
-- **2. Live LLM → `CreditMemo` (`C`–`E`):** `BAMLRT` (`*SRVPGM`/TIMI) reads the reply on `BAMLRES` and resolves the `CreditMemo` union arm via RPG `DATA-INTO` (`C`), coercing `"$310.25"` into exact `PACKED(13:2)` (`D`) and setting `num_orig_invoice = 1` (`E`).
+- **2. Live LLM → `CreditMemo` (`C`–`E`):** `BAMLRT` (`*SRVPGM`) reads the reply on `BAMLRES` and resolves the `CreditMemo` union arm via RPG `DATA-INTO` (`C`), coercing `"$310.25"` into exact `PACKED(13:2)` (`D`) and setting `num_orig_invoice = 1` (`E`).
 - **3. Live LLM → `VendorInvoice` (`F`–`H`):** After `F6` posts the credit memo to Db2, a second messy email automatically resolves the `VendorInvoice` arm (`F`), landing `"$1,250.00"` in `PACKED(13:2)` (`G`) and capturing optional `PO-7741` (`H`) for review before posting.
 - **4. In-Situ Db2 Resolution + Fail-Loud Guard (`I`–`K`):** Both verified records now live in Db2 `AP_DOCS` (`J`, `Total Posted: 2`). Submitting an ambiguous European decimal `"12,50"` (`I`) is rejected loudly on-screen (`K`, `rc=10`)—never silently posted as `1250.00`.
 

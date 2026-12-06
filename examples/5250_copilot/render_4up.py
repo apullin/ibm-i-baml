@@ -116,7 +116,7 @@ def render_svg() -> str:
         f'<rect width="{total_w}" height="{total_h}" fill="#f5f6f8"/>',
         f'<rect x="0" y="0" width="{total_w}" height="4" fill="#1d4fb8"/>',
         f'<text x="{outer}" y="35" font-family="IBM Plex Sans, Helvetica Neue, Arial, sans-serif" font-size="22" font-weight="700" fill="#161a21">'
-        f'ibm-i-baml · Live 5250 AP Document Copilot on IBM i 7.5 (TIMI)</text>',
+        f'ibm-i-baml · Live 5250 AP Document Copilot on IBM i 7.5 (Native ILE)</text>',
         f'<text x="{outer}" y="57" font-family="IBM Plex Sans, Helvetica Neue, Arial, sans-serif" font-size="13" fill="#5d6676">'
         f'Real 24×80 tn5250 session: ILE RPG (APCOPILOT) → BAMLRT (*SRVPGM) → Keyed *DTAQ → Live LLM → RPG DATA-INTO → Db2 (AP_DOCS)</text>',
     ]

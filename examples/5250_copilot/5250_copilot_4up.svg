@@ -9,7 +9,7 @@
 </defs>
 <rect width="1356" height="960" fill="#f5f6f8"/>
 <rect x="0" y="0" width="1356" height="4" fill="#1d4fb8"/>
-<text x="24" y="35" font-family="IBM Plex Sans, Helvetica Neue, Arial, sans-serif" font-size="22" font-weight="700" fill="#161a21">ibm-i-baml · Live 5250 AP Document Copilot on IBM i 7.5 (TIMI)</text>
+<text x="24" y="35" font-family="IBM Plex Sans, Helvetica Neue, Arial, sans-serif" font-size="22" font-weight="700" fill="#161a21">ibm-i-baml · Live 5250 AP Document Copilot on IBM i 7.5 (Native ILE)</text>
 <text x="24" y="57" font-family="IBM Plex Sans, Helvetica Neue, Arial, sans-serif" font-size="13" fill="#5d6676">Real 24×80 tn5250 session: ILE RPG (APCOPILOT) → BAMLRT (*SRVPGM) → Keyed *DTAQ → Live LLM → RPG DATA-INTO → Db2 (AP_DOCS)</text>
 <rect x="24" y="70" width="644" height="411" rx="10" fill="#ffffff" stroke="#d8dce3" stroke-width="1" filter="url(#shadow)"/>
 <circle cx="52" cy="92" r="12" fill="#1d4fb8"/>
