@@ -250,7 +250,7 @@ def render_svg() -> str:
 
     parts.append(
         f'<text x="{outer}" y="{total_h - 12}" font-family="IBM Plex Mono, Menlo, monospace" font-size="10.5" fill="#5d6676">'
-        f'Captured live on IBM i 7.5 (zero PASE, zero outbound LPAR sockets) · github.com/apullin/ibm-i-baml</text>'
+        f'Captured live on IBM i 7.5 (Native ILE, zero outbound LPAR sockets) · github.com/apullin/ibm-i-baml</text>'
     )
     parts.append("</svg>")
     return "\n".join(parts)

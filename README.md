@@ -1,6 +1,6 @@
 # ibm-i-baml
 
-**Use AI to read messy, free-form messages and parse them cleanly into native ILE RPG data structures—`PACKED` decimals, `DIM` arrays, `DATA-INTO`, zero PASE.**
+**Use AI to read messy, free-form messages and parse them cleanly into native ILE RPG data structures—`PACKED` decimals, `DIM` arrays, `DATA-INTO`, without having to work in PASE.**
 
 Most IBM i teams already rely on `XML-INTO`, `DATA-INTO`, and EDI translators for structured payloads—until an email, freight claim, or vendor note arrives as messy human text. `ibm-i-baml` brings **[BAML](https://github.com/BoundaryML/baml)** (a typed prompt and schema language for LLMs) directly onto IBM i 7.5+ as a **Native ILE C & RPGLE** stack (`*SRVPGM` + `DATA-INTO` parser), combining modern AI-first workflows with IBM i’s strict transactional correctness guarantees.
 
@@ -16,7 +16,7 @@ A [toy 5250 example for operator assistance](#example-5250-ap-document-copilot) 
 
 ## What `ibm-i-baml` Brings to IBM i
 
-IBM i systems run mission-critical ERP logic in **ILE RPG** and **Db2**, where memory layouts are rigid (`PACKED(13:2)`, `INT`, `DIM(N)`), character sets are EBCDIC, and production LPARs rarely allow outbound internet access. `ibm-i-baml` delivers BAML as **Native ILE (`*SRVPGM` + `DATA-INTO`, zero PASE)**:
+IBM i systems run mission-critical ERP logic in **ILE RPG** and **Db2**, where memory layouts are rigid (`PACKED(13:2)`, `INT`, `DIM(N)`), character sets are EBCDIC, and production LPARs rarely allow outbound internet access. `ibm-i-baml` delivers BAML as **Native ILE (`*SRVPGM` + `DATA-INTO`, without having to work in PASE)**:
 
 - **Typed LLM functions straight from `**free` RPG:** Call an LLM like any other ILE procedure (`rc = ErpAi_ExtractFreightClaim(orderNo : rawEmail : claim)`).
 - **Native `DATA-INTO` integration (`BAMLRT` `*SRVPGM` + `BAMLINTO` `*PGM`):** Compiles the Schema-Aligned Parser into an official IBM i `DATA-INTO %PARSER` (`QOAR/H(QRNDTAINTO)`) that populates `DCL-DS` records, `PACKED` decimals, `IND` flags, `DIM(N)` arrays, optional `num_*` indicators, and tagged unions (`A | B`).

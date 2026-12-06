@@ -160,5 +160,5 @@
 <line x1="1189.6" y1="817.5" x2="1201.1" y2="817.5" stroke="#ff7849" stroke-width="2"/>
 <circle cx="1213.6" cy="817.5" r="12.5" fill="#ff5a1f" stroke="#ffffff" stroke-width="2.2" filter="url(#pinshadow)"/>
 <text x="1213.6" y="822.7" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="15.5" font-weight="700" fill="#ffffff">K</text>
-<text x="24" y="948" font-family="IBM Plex Mono, Menlo, monospace" font-size="10.5" fill="#5d6676">Captured live on IBM i 7.5 (zero PASE, zero outbound LPAR sockets) · github.com/apullin/ibm-i-baml</text>
+<text x="24" y="948" font-family="IBM Plex Mono, Menlo, monospace" font-size="10.5" fill="#5d6676">Captured live on IBM i 7.5 (Native ILE, zero outbound LPAR sockets) · github.com/apullin/ibm-i-baml</text>
 </svg>
